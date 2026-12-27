@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://esmaileldeeb.vercel.app/sitemap.xml
