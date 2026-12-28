@@ -14,13 +14,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="/project.css"><link rel="stylesheet" href="/nav.css">
 <style>:root{--world:#17427f}
 .ctl{display:grid;gap:3px;margin-bottom:14px;max-width:460px}.ctl label{display:grid;grid-template-columns:1fr auto;font-weight:600;font-size:16px}.ctl input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--cop)}.ctl output{font-variant-numeric:tabular-nums}
 .hero .lead{margin:12px 0 16px;font-size:18px}.say:empty{display:none}#facts{display:flex;flex-wrap:wrap;gap:4px 28px;margin:16px 0 0;font:700 19px Archivo,sans-serif;font-stretch:112%}h1 [lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0}.dark{background:#0f2140}</style>
 </head>
 <body>
-<nav class="nav" aria-label="Main"><b><a href="../"><img src="../favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a class="x" href="../#work">Projects</a><a href="../#resume">Resume</a><a href="../#consult">Consulting</a></nav>
+<nav class="nav" aria-label="Main"><b><a href="/"><img src="/favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a href="/projects/">Projects</a><a href="/resume/">Resume</a><a href="/play/">Play</a><a href="/roadmap/">Roadmap</a><a href="/#consult">Consulting</a><button type="button" data-menu><i></i>Menu</button><span id="bar"></span></nav>
 <main>
 <section class="hero"><div><h1>Warsha <span lang="ar" dir="rtl">ورشة</span></h1><p class="lead">My own desktop workshop app. You start from a design that works and drag the sliders until it fits. Try it here: this case is a real part you can print.</p>
 <div class="ctl"><label for="w">Width<output id="wo" for="w"></output><input type="range" id="w" min="40" max="130" step="1" value="90"></label><label for="d">Depth<output id="do" for="d"></output><input type="range" id="d" min="30" max="110" step="1" value="60"></label><label for="h">Height<output id="ho" for="h"></output><input type="range" id="h" min="15" max="80" step="1" value="32"></label><label for="t">Wall<output id="to" for="t"></output><input type="range" id="t" min="1.2" max="4" step="0.4" value="2"></label><label for="r">Corner<output id="ro" for="r"></output><input type="range" id="r" min="2" max="14" step="1" value="8"></label></div>
@@ -29,21 +29,22 @@
 <p class="note">A small demo made for this page, not the app itself. The weight assumes solid PLA.</p></div>
 <div class="stage"><canvas id="demo" tabindex="0" role="img" aria-label="3D model of a printed case with a lid on a print bed. Change it with the sliders, or use the arrow keys to turn the view."></canvas><p id="nogl" hidden>The 3D demo can’t run in this browser, but everything else on this page works.</p></div></section>
 <section class="band dark"><div><h2>From an idea to a working circuit</h2><p style="margin-top:16px">Warsha takes a project the whole way in one place: the 3D part, the wiring, the code and the board. It works offline, and it understands Arabic and English. The name is Arabic for workshop.</p><div class="trio">
-<div><img src="../img/warsha-part.webp" width="1440" height="860" loading="lazy" alt="A device case in Warsha with sliders for every size"><h3>Design the part</h3><p>Describe it or start from a tested design, then drag the sliders. Warsha shows the size and the plastic it needs, and exports the print file.</p></div>
-<div><img src="../img/warsha-radar.webp" width="1300" height="753" loading="lazy" alt="A radar project running in the simulation, with an ESP32, a servo, a distance sensor and a color screen"><h3>Wire it and run it</h3><p>It picks safe pins, lays the wires on a breadboard and runs the Arduino sketch, before you buy a single part.</p></div>
-<div><img src="../img/warsha-pcb.webp" width="1440" height="860" loading="lazy" alt="The printed circuit board that Warsha made for the two-wheel robot"><h3>Make the board</h3><p>The same circuit becomes a soldered board or a printed one, with Gerber and KiCad files. The printed board is still in beta.</p></div></div></div></section>
+<div><img src="/img/warsha-part.webp" width="1440" height="860" loading="lazy" alt="A device case in Warsha with sliders for every size"><h3>Design the part</h3><p>Describe it or start from a tested design, then drag the sliders. Warsha shows the size and the plastic it needs, and exports the print file.</p></div>
+<div><img src="/img/warsha-radar.webp" width="1300" height="753" loading="lazy" alt="A radar project running in the simulation, with an ESP32, a servo, a distance sensor and a color screen"><h3>Wire it and run it</h3><p>It picks safe pins, lays the wires on a breadboard and runs the Arduino sketch, before you buy a single part.</p></div>
+<div><img src="/img/warsha-pcb.webp" width="1440" height="860" loading="lazy" alt="The printed circuit board that Warsha made for the two-wheel robot"><h3>Make the board</h3><p>The same circuit becomes a soldered board or a printed one, with Gerber and KiCad files. The printed board is still in beta.</p></div></div></div></section>
 <section class="band"><div><h2>Why I built it this way</h2><div class="duo" style="margin-top:32px">
 <div><h3>You stay in charge</h3><p style="margin-top:8px">The AI never changes your project by itself. It proposes, Warsha test-builds the part, and you decide whether to apply it.</p></div>
 <div><h3>Tested designs come first</h3><p style="margin-top:8px">It starts from a design that already works and asks the AI only for the sizes, so even a small offline model can help.</p></div>
 <div><h3>No AI when the request is clear</h3><p style="margin-top:8px">A plain size change is answered at once, with no model at all. Just like the sliders above.</p></div>
 <div><h3>Its own Arduino simulator</h3><p style="margin-top:8px">The sketch runs inside the app, offline, with no compiler to install.</p></div></div></div></section>
 <section class="band dark"><div class="duo"><div><h2>Where it stands</h2></div><div><p>Warsha has 167 projects, from a pocket torch to a CNC machine. In the last full check, all 528 automatic tests passed and every electronics project ran in the simulator without an error.</p><p>The next step is the workbench: building the projects with real parts, sending code to a real board and ordering the first printed circuit.</p><p>I designed it and built it with Claude Code. It uses Electron, OpenSCAD, Three.js, the Claude API and Ollama.</p></div></div></section>
-<section class="band dark"><div><h2>More projects</h2><div class="more"><a href="../farmbot/"><img src="../img/farmbot-card.webp" width="900" height="560" loading="lazy" alt=""><h3>FarmBot CNC</h3><p>A gantry robot that farms a bed plant by plant.</p></a><a href="../neper-eye/"><img src="../img/neper-eye-card.webp" width="900" height="560" loading="lazy" alt=""><h3>Neper’s Eye</h3><p>A sensor board that measures heavy metals in crops.</p></a></div>
-<h2>Building something like this?</h2><p style="margin:14px 0 22px">Tell me what you’re making and I’ll help you work out the design, the parts and the next step.</p><div class="row"><a class="btn on" href="../#consult">Ask for a consultation</a><a class="btn" href="../#work">See all projects</a></div></div></section>
+<section class="band dark" id="next"><div><nav class="pager" aria-label="More projects"><a href="/neper-eye/" style="--c:#74351a"><img src="/img/p/neper-eye.webp" width="900" height="600" loading="lazy" alt=""><span>Previous<strong>Neper’s Eye</strong></span></a><a href="/projects/deep-void-rov/" style="--c:#0b3c6b"><img src="/img/p/deep-void-rov.webp" width="900" height="600" loading="lazy" alt=""><span>Next<strong>Deep Void ROV</strong></span></a></nav><h2 style="margin-top:72px">Building something like this?</h2><p style="margin:14px 0 22px">Tell me what you’re making and I’ll help you work out the design, the parts and the next step.</p><div class="row"><a class="btn on" href="/#consult">Ask for a consultation</a><a class="btn" href="/projects/">See all projects</a></div></div></section>
 </main>
 <footer>© 2026 Esmail Eldeeb, Alexandria, Egypt.</footer>
-<script src="../three.min.js"></script>
-<script src="../studio.js"></script>
-<script src="../warsha/demo.js"></script>
+<script src="/projects.js"></script>
+<script src="/nav.js"></script>
+<script src="/three.min.js"></script>
+<script src="/studio.js"></script>
+<script src="/warsha/demo.js"></script>
 </body>
 </html>

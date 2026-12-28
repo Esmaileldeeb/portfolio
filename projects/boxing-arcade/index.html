@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boxing arcade board by Esmail Eldeeb</title>
+<meta name="description" content="A controller board for an arcade punching game, with card readers and punch sensors.">
+<link rel="canonical" href="https://esmaileldeeb.vercel.app/projects/boxing-arcade/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Esmail Eldeeb"><meta property="og:url" content="https://esmaileldeeb.vercel.app/projects/boxing-arcade/">
+<meta property="og:title" content="Boxing arcade board by Esmail Eldeeb"><meta property="og:description" content="A controller board for an arcade punching game, with card readers and punch sensors.">
+<meta property="og:image" content="https://esmaileldeeb.vercel.app/img/p/boxing-arcade.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Boxing arcade board","url":"https://esmaileldeeb.vercel.app/projects/boxing-arcade/","description":"A controller board for an arcade punching game, with card readers and punch sensors.","image":"https://esmaileldeeb.vercel.app/img/p/boxing-arcade.jpg","creator":{"@type":"Person","@id":"https://esmaileldeeb.vercel.app/#person","name":"Esmail Eldeeb","url":"https://esmaileldeeb.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Esmail Eldeeb","item":"https://esmaileldeeb.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://esmaileldeeb.vercel.app/projects/"},{"@type":"ListItem","position":3,"name":"Boxing arcade board","item":"https://esmaileldeeb.vercel.app/projects/boxing-arcade/"}]}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/project.css"><link rel="stylesheet" href="/nav.css">
+<style>:root{--world:#74351a}</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><b><a href="/"><img src="/favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a href="/projects/" aria-current="page">Projects</a><a href="/resume/">Resume</a><a href="/play/">Play</a><a href="/roadmap/">Roadmap</a><a href="/#consult">Consulting</a><button type="button" data-menu><i></i>Menu</button><span id="bar"></span></nav>
+<main>
+<section class="hero"><div><h1>Boxing arcade board</h1><p class="lead">A controller board for an arcade punching game, with card readers and punch sensors.</p>
+<div class="row"><button class="btn on" id="act" type="button" data-go="Throw a punch" data-stop="Stop">Stop</button></div>
+<dl><div><dt>Built with</dt><dd>EasyEDA, RFID</dd></div><div><dt>Field</dt><dd>Electronics</dd></div><div><dt>When</dt><dd>Completed</dd></div></dl></div>
+<div class="stage"><img class="poster" src="/img/p/boxing-arcade.webp" width="900" height="600" alt=""><canvas id="demo" tabindex="0" role="img" aria-label="3D model of Boxing arcade board. Drag it, or use the arrow keys, to turn it."></canvas></div></section>
+<section class="band dark"><div><h2>How it works</h2><div class="trio"><div><h3>Tap to pay</h3><p>RFID card readers start a game.</p></div><div><h3>Measure the hit</h3><p>Sensors catch the punch and turn it into a score.</p></div><div><h3>One board for all of it</h3><p>I designed the controller in EasyEDA, so the machine needs one board instead of a box of modules.</p></div></div></div></section>
+<section class="band dark" id="next"><div><nav class="pager" aria-label="More projects"><a href="/projects/smart-home/" style="--c:#74351a"><img src="/img/p/smart-home.webp" width="900" height="600" loading="lazy" alt=""><span>Previous<strong>Smart home system</strong></span></a><a href="/projects/flood-warning/" style="--c:#74351a"><img src="/img/p/flood-warning.webp" width="900" height="600" loading="lazy" alt=""><span>Next<strong>Flood early-warning system</strong></span></a></nav><h2 style="margin-top:72px">Building something like this?</h2><p style="margin:14px 0 22px">Tell me what you’re making and I’ll help you work out the design, the parts and the next step.</p><div class="row"><a class="btn on" href="/#consult">Ask for a consultation</a><a class="btn" href="/projects/">See all projects</a></div></div></section>
+</main>
+<footer>© 2026 Esmail Eldeeb, Alexandria, Egypt. The 3D models are illustrations of my projects, not their CAD files.</footer>
+<script src="/projects.js"></script>
+<script src="/nav.js"></script>
+<script src="/three.min.js"></script>
+<script src="/kit.js"></script>
+<script src="/models.js"></script>
+<script src="/viewer.js"></script>
+<script>try{const v=viewer(document.getElementById('demo'),"boxing"),b=document.getElementById('act');document.querySelector('.stage').classList.add('ready');b.onclick=()=>{b.textContent=v.toggle()?b.dataset.stop:b.dataset.go};window.__v=v}catch(e){console.error(e);document.getElementById('demo').remove();document.getElementById('act').remove()}</script>
+</body>
+</html>

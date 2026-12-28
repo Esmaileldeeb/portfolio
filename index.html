@@ -15,27 +15,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
-<style>
-/* Copper under solder mask: petrol ground, bone text, one copper accent. One dark palette in every theme. */
-:root{color-scheme:dark;--ink:#081a1c;--deep:#0c2a2d;--petrol:#0a4247;--bone:#f4ecdd;--soft:#b9cbc8;--rule:#2b5054;--cop:#f08a4b;--world:#0a4247}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--world);color:var(--bone);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Figtree,sans-serif;font-stretch:118%;font-weight:750;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em}
-h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:20px;line-height:1.2}p{margin:0}a{color:inherit}ul{margin:0;padding:0;list-style:none}
-.band{position:relative;z-index:1;padding:clamp(56px,7vw,104px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--bone);background:none;color:var(--bone);font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
-.btn.on{background:var(--cop);border-color:var(--cop);color:#1b0d04}.btn:hover{background:var(--bone);border-color:var(--bone);color:var(--ink)}
-:focus-visible{outline:3px solid var(--cop);outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:12px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/nav.css">
 </head>
 <body>
 
 <style>
-nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:4px 22px;padding:10px max(5vw,18px);background:rgb(8 26 28/.985)}
-nav b{margin-right:auto;font:750 17px Archivo,sans-serif;font-stretch:118%}nav b a{text-decoration:none;display:flex;align-items:center;gap:10px;padding:2px 0}nav .wolf{width:40px;height:42px}
-nav>a{font-size:15px;font-weight:500;text-decoration:none;padding:11px 0}nav>a:hover{color:var(--cop)}
-@media(max-width:900px){nav{gap:4px 16px}nav>a.x{display:none}}
 #top .wolf{width:112px;height:auto;display:block;margin:0 0 18px -4px;overflow:visible}#top .wolf>*{transform-box:fill-box;transform-origin:center;animation:fit 1s cubic-bezier(.2,.8,.2,1) both}@keyframes fit{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 @media(max-width:820px){#top .wolf{display:none}}
 #stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
@@ -54,16 +38,14 @@ h1{font-size:clamp(34px,10.4vw,44px)}.ch h2{font-size:clamp(29px,8.4vw,38px)}.ch
 .hint{display:block!important;font-size:14px;color:var(--soft);margin-top:12px}}
 .hint{display:none}
 </style>
-<nav aria-label="Main"><b><a href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="26 14 460 482" aria-hidden="true" class="wolf"><path d="M292 262L364 240L370 280L308 296Z" fill="#081a1c"/><path d="M220 262L148 240L142 280L204 296Z" fill="#081a1c"/><path d="M226 166L144 28L98 206Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round"/><path d="M286 166L368 28L414 206Z" fill="#7f9b9a" stroke="#7f9b9a" stroke-width="0.8" stroke-linejoin="round"/><path d="M186 170L146 82L122 190Z" fill="#081a1c" stroke="#081a1c" stroke-width="0.8" stroke-linejoin="round"/><path d="M326 170L366 82L390 190Z" fill="#081a1c" stroke="#081a1c" stroke-width="0.8" stroke-linejoin="round"/><path d="M256 146L226 166L200 214L236 256L256 240Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round"/><path d="M256 146L286 166L312 214L276 256L256 240Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round"/><path d="M226 166L98 206L136 238L200 214Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round"/><path d="M286 166L414 206L376 238L312 214Z" fill="#7f9b9a" stroke="#7f9b9a" stroke-width="0.8" stroke-linejoin="round"/><path d="M200 214L136 238L98 206L76 272L152 252L216 270L236 256Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round"/><path d="M312 214L376 238L414 206L436 272L360 252L296 270L276 256Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round"/><path d="M76 272L42 322L80 316L64 372L106 356L108 410L148 378L182 340L152 268L152 252Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round"/><path d="M436 272L470 322L432 316L448 372L406 356L404 410L364 378L330 340L360 268L360 252Z" fill="#7f9b9a" stroke="#7f9b9a" stroke-width="0.8" stroke-linejoin="round"/><path d="M152 268L182 340L148 378L164 424L200 398L194 340L200 284Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round"/><path d="M360 268L330 340L364 378L348 424L312 398L318 340L312 284Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round"/><path d="M236 256L216 270L200 284L194 340L200 398L222 372L230 300Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round"/><path d="M276 256L296 270L312 284L318 340L312 398L290 372L282 300Z" fill="#5d7c7d" stroke="#5d7c7d" stroke-width="0.8" stroke-linejoin="round"/><path d="M256 240L236 256L230 300L222 372L256 380Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round"/><path d="M256 240L276 256L282 300L290 372L256 380Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round"/><path d="M256 376L220 370L226 396L256 414Z" fill="#081a1c" stroke="#081a1c" stroke-width="0.8" stroke-linejoin="round"/><path d="M256 376L292 370L286 396L256 414Z" fill="#081a1c" stroke="#081a1c" stroke-width="0.8" stroke-linejoin="round"/><path d="M226 396L220 370L200 398L164 424L208 430L256 414Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round"/><path d="M286 396L292 370L312 398L348 424L304 430L256 414Z" fill="#7f9b9a" stroke="#7f9b9a" stroke-width="0.8" stroke-linejoin="round"/><path d="M256 418L210 434L226 464L256 480Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round"/><path d="M256 418L302 434L286 464L256 480Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round"/><path d="M212 280L154 257L164 276L190 288Z" fill="#f08a4b" stroke="#081a1c" stroke-width="5" stroke-linejoin="round"/><path d="M300 280L358 257L348 276L322 288Z" fill="#f08a4b" stroke="#081a1c" stroke-width="5" stroke-linejoin="round"/></svg>Esmail Eldeeb</a></b><a class="x" href="#warsha-story">Warsha</a><a class="x" href="#play">Play</a>
-<a class="x" href="#work">Projects</a><a href="#resume">Resume</a><a class="x" href="#teaching">Teaching</a>
-<a class="x" href="#roadmap">Roadmap</a><a href="#consult">Consulting</a><a class="x" href="#contact">Contact</a></nav>
+<nav class="nav" aria-label="Main"><b><a href="#top"><img src="/favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a href="/projects/">Projects</a><a href="/resume/">Resume</a><a href="/play/">Play</a><a href="/roadmap/">Roadmap</a><a href="#consult">Consulting</a><button type="button" data-menu><i></i>Menu</button><span id="bar"></span></nav>
 <canvas id="stage" aria-hidden="true"></canvas><div id="load">Loading the 3D machines…</div>
 
 <header class="ch" id="top" data-w="#0a4247"><div>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="26 14 460 482" role="img" aria-label="Wolf logo" class="wolf"><path d="M292 262L364 240L370 280L308 296Z" fill="#081a1c" style="--x:110px;--y:-80px;--r:-33deg;animation-delay:0.02s"/><path d="M220 262L148 240L142 280L204 296Z" fill="#081a1c" style="--x:-120px;--y:70px;--r:14deg;animation-delay:0.04s"/><path d="M226 166L144 28L98 206Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round" style="--x:90px;--y:90px;--r:61deg;animation-delay:0.07s"/><path d="M286 166L368 28L414 206Z" fill="#7f9b9a" stroke="#7f9b9a" stroke-width="0.8" stroke-linejoin="round" style="--x:0px;--y:-130px;--r:-52deg;animation-delay:0.09s"/><path d="M186 170L146 82L122 190Z" fill="#081a1c" stroke="#081a1c" stroke-width="0.8" stroke-linejoin="round" style="--x:-90px;--y:-60px;--r:-5deg;animation-delay:0.11s"/><path d="M326 170L366 82L390 190Z" fill="#081a1c" stroke="#081a1c" stroke-width="0.8" stroke-linejoin="round" style="--x:110px;--y:-80px;--r:42deg;animation-delay:0.13s"/><path d="M256 146L226 166L200 214L236 256L256 240Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round" style="--x:-120px;--y:70px;--r:-71deg;animation-delay:0.15s"/><path d="M256 146L286 166L312 214L276 256L256 240Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round" style="--x:90px;--y:90px;--r:-24deg;animation-delay:0.18s"/><path d="M226 166L98 206L136 238L200 214Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round" style="--x:0px;--y:-130px;--r:23deg;animation-delay:0.20s"/><path d="M286 166L414 206L376 238L312 214Z" fill="#7f9b9a" stroke="#7f9b9a" stroke-width="0.8" stroke-linejoin="round" style="--x:-90px;--y:-60px;--r:70deg;animation-delay:0.22s"/><path d="M200 214L136 238L98 206L76 272L152 252L216 270L236 256Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round" style="--x:110px;--y:-80px;--r:-43deg;animation-delay:0.24s"/><path d="M312 214L376 238L414 206L436 272L360 252L296 270L276 256Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round" style="--x:-120px;--y:70px;--r:4deg;animation-delay:0.26s"/><path d="M76 272L42 322L80 316L64 372L106 356L108 410L148 378L182 340L152 268L152 252Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round" style="--x:90px;--y:90px;--r:51deg;animation-delay:0.29s"/><path d="M436 272L470 322L432 316L448 372L406 356L404 410L364 378L330 340L360 268L360 252Z" fill="#7f9b9a" stroke="#7f9b9a" stroke-width="0.8" stroke-linejoin="round" style="--x:0px;--y:-130px;--r:-62deg;animation-delay:0.31s"/><path d="M152 268L182 340L148 378L164 424L200 398L194 340L200 284Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round" style="--x:-90px;--y:-60px;--r:-15deg;animation-delay:0.33s"/><path d="M360 268L330 340L364 378L348 424L312 398L318 340L312 284Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round" style="--x:110px;--y:-80px;--r:32deg;animation-delay:0.35s"/><path d="M236 256L216 270L200 284L194 340L200 398L222 372L230 300Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round" style="--x:-120px;--y:70px;--r:79deg;animation-delay:0.37s"/><path d="M276 256L296 270L312 284L318 340L312 398L290 372L282 300Z" fill="#5d7c7d" stroke="#5d7c7d" stroke-width="0.8" stroke-linejoin="round" style="--x:90px;--y:90px;--r:-34deg;animation-delay:0.40s"/><path d="M256 240L236 256L230 300L222 372L256 380Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round" style="--x:0px;--y:-130px;--r:13deg;animation-delay:0.42s"/><path d="M256 240L276 256L282 300L290 372L256 380Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round" style="--x:-90px;--y:-60px;--r:60deg;animation-delay:0.44s"/><path d="M256 376L220 370L226 396L256 414Z" fill="#081a1c" stroke="#081a1c" stroke-width="0.8" stroke-linejoin="round" style="--x:110px;--y:-80px;--r:-53deg;animation-delay:0.46s"/><path d="M256 376L292 370L286 396L256 414Z" fill="#081a1c" stroke="#081a1c" stroke-width="0.8" stroke-linejoin="round" style="--x:-120px;--y:70px;--r:-6deg;animation-delay:0.48s"/><path d="M226 396L220 370L200 398L164 424L208 430L256 414Z" fill="#d9ddd2" stroke="#d9ddd2" stroke-width="0.8" stroke-linejoin="round" style="--x:90px;--y:90px;--r:41deg;animation-delay:0.51s"/><path d="M286 396L292 370L312 398L348 424L304 430L256 414Z" fill="#7f9b9a" stroke="#7f9b9a" stroke-width="0.8" stroke-linejoin="round" style="--x:0px;--y:-130px;--r:-72deg;animation-delay:0.53s"/><path d="M256 418L210 434L226 464L256 480Z" fill="#f7efe0" stroke="#f7efe0" stroke-width="0.8" stroke-linejoin="round" style="--x:-90px;--y:-60px;--r:-25deg;animation-delay:0.55s"/><path d="M256 418L302 434L286 464L256 480Z" fill="#b3c3bf" stroke="#b3c3bf" stroke-width="0.8" stroke-linejoin="round" style="--x:110px;--y:-80px;--r:22deg;animation-delay:0.57s"/><path d="M212 280L154 257L164 276L190 288Z" fill="#f08a4b" stroke="#081a1c" stroke-width="5" stroke-linejoin="round" style="--x:-120px;--y:70px;--r:69deg;animation-delay:0.59s"/><path d="M300 280L358 257L348 276L322 288Z" fill="#f08a4b" stroke="#081a1c" stroke-width="5" stroke-linejoin="round" style="--x:90px;--y:90px;--r:-44deg;animation-delay:0.62s"/><path d="M256 164L256 204" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="--x:0px;--y:-130px;--r:3deg;animation-delay:0.64s"/><circle cx="256" cy="211" r="6.5" fill="#081a1c" stroke="#f08a4b" stroke-width="5" style="--x:-90px;--y:-60px;--r:50deg;animation-delay:0.66s"/><path d="M232 186L232 196L222 206L222 220" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="--x:110px;--y:-80px;--r:-63deg;animation-delay:0.68s"/><circle cx="222" cy="227" r="6.5" fill="#081a1c" stroke="#f08a4b" stroke-width="5" style="--x:-120px;--y:70px;--r:-16deg;animation-delay:0.70s"/><path d="M280 186L280 196L290 206L290 220" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="--x:90px;--y:90px;--r:31deg;animation-delay:0.73s"/><circle cx="290" cy="227" r="6.5" fill="#081a1c" stroke="#f08a4b" stroke-width="5" style="--x:0px;--y:-130px;--r:78deg;animation-delay:0.75s"/><path d="M80 290L116 306L128 328" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="--x:-90px;--y:-60px;--r:-35deg;animation-delay:0.77s"/><circle cx="128" cy="328" r="6.5" fill="#081a1c" stroke="#f08a4b" stroke-width="5" style="--x:110px;--y:-80px;--r:12deg;animation-delay:0.79s"/><path d="M432 290L396 306L384 328" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="--x:-120px;--y:70px;--r:59deg;animation-delay:0.81s"/><circle cx="384" cy="328" r="6.5" fill="#081a1c" stroke="#f08a4b" stroke-width="5" style="--x:90px;--y:90px;--r:-54deg;animation-delay:0.84s"/><path d="M96 334L116 342L134 360" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="--x:0px;--y:-130px;--r:-7deg;animation-delay:0.86s"/><circle cx="134" cy="360" r="6.5" fill="#081a1c" stroke="#f08a4b" stroke-width="5" style="--x:-90px;--y:-60px;--r:40deg;animation-delay:0.88s"/><path d="M416 334L396 342L378 360" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="--x:110px;--y:-80px;--r:-73deg;animation-delay:0.90s"/><circle cx="378" cy="360" r="6.5" fill="#081a1c" stroke="#f08a4b" stroke-width="5" style="--x:-120px;--y:70px;--r:-26deg;animation-delay:0.92s"/></svg><h1>Esmail Eldeeb</h1>
 <p class="role">Robotics and embedded systems engineer. Founder and CEO of Paradox Academy.</p>
 <p class="d">I design the frame, the circuit board, the firmware and the software, then make the whole thing move. Based in Alexandria, Egypt.</p>
-<div class="row"><a class="btn on" href="#consult">Ask for a consultation</a><a class="btn" href="#resume">Read my resume</a></div>
+<div class="row"><a class="btn on" href="#consult">Ask for a consultation</a><a class="btn" href="/resume/">Read my resume</a></div>
 <p class="hint">Scroll to rebuild it. Swipe to turn it.</p>
 </div></header>
 <section class="ch" id="farmbot" data-w="#28491f"><div>
@@ -71,114 +53,61 @@ h1{font-size:clamp(34px,10.4vw,44px)}.ch h2{font-size:clamp(29px,8.4vw,38px)}.ch
 <h2>FarmBot CNC</h2>
 <p class="d">A gantry robot that farms a bed plant by plant. My team built the real machine and its browser twin, and took second place in Kraków, Poland, in 2026.</p>
 <div class="fx"><div><b>3 axes</b><span>gantry motion</span></div><div><b>Digital twin</b><span>runs in the browser</span></div></div>
-<a class="btn" href="farmbot/" style="margin-top:22px">Drive the FarmBot</a>
+<a class="btn" href="/farmbot/" style="margin-top:22px">Drive the FarmBot</a>
 </div></section>
 <section class="ch" id="rov" data-w="#0b3c6b"><div>
-<span class="wip">In development for MATE ROV 2027</span>
+<span class="wip">Built for MATE ROV 2027</span>
 <h2>Deep Void ROV</h2>
-<p class="d">An underwater vehicle for my new competition team, built on the control system I’m developing: Arduino Mega firmware on the vehicle, and a Python ground station for the pilot.</p>
+<p class="d">An underwater vehicle for my new competition team, built on my own control system: Arduino Mega firmware on the vehicle, and a Python ground station for the pilot.</p>
 <div class="fx"><div><b>Arduino Mega</b><span>onboard firmware</span></div><div><b>PySide6</b><span>ground control station</span></div></div>
+<a class="btn" href="/projects/deep-void-rov/" style="margin-top:22px">Open the ROV</a>
 </div></section>
 <section class="ch" id="fll" data-w="#6b4a06"><div>
 <span class="wip">Competing this season</span>
 <h2>LEGO robots for FLL</h2>
 <p class="d">I coach student teams in the FIRST LEGO League Challenge. This season it’s Team Veg: ten students, one SPIKE Prime robot, and a full practice table. The robot is built and running, and they’re now working toward the competition.</p>
 <div class="fx"><div><b>10</b><span>students on the team</span></div><div><b>27</b><span>weekly sessions planned</span></div></div>
+<a class="btn" href="/projects/lego-robots/" style="margin-top:22px">Watch the robot run</a>
 </div></section>
 <section class="ch" id="humanoid" data-w="#5c213a"><div>
 <h2>Humanoid robot</h2>
-<p class="d">I led hardware and control on a full humanoid made from 3D-printed and machined parts. Inverse kinematics drive its walk and gestures, and an IMU corrects its balance.</p>
+<p class="d">I led hardware and control on a full humanoid that started from InMoov, the open-source design by Gaël Langevin, and modified it. Inverse kinematics drive its walk and gestures, and an IMU corrects its balance.</p>
 <div class="fx"><div><b>18</b><span>degrees of freedom</span></div><div><b>6</b><span>students guided from CAD to tuning</span></div></div>
+<a class="btn" href="/projects/humanoid/" style="margin-top:22px">Meet the robot</a>
 </div></section>
 <section class="ch" id="neper" data-w="#74351a"><div>
 <h2>Neper’s Eye sensor board</h2>
 <p class="d">A circuit board for a field device that measures heavy metals in crops. An ESP32-S3 runs the measurement and a Raspberry Pi 5 does the thinking. Every part has an option you can buy in Egypt.</p>
 <div class="fx"><div><b>114</b><span>parts, laid out in KiCad</span></div><div><b>7</b><span>heavy metals measured</span></div></div>
-<a class="btn" href="neper-eye/" style="margin-top:22px">Take the board apart</a>
+<a class="btn" href="/neper-eye/" style="margin-top:22px">Take the board apart</a>
 </div></section>
 <section class="ch" id="warsha" data-w="#17427f"><div>
 <h2>Warsha <span lang="ar" dir="rtl">ورشة</span></h2>
 <p class="d">My own desktop workshop app. You design a 3D part and its circuit together, and run the code before you buy a single component. It works offline, and it understands Arabic and English.</p>
 <div class="fx"><div><b>167</b><span>projects, from a pocket torch to a CNC machine</span></div></div>
-<div class="row" style="margin-top:22px"><a class="btn" href="warsha/">Design a part</a><a class="btn" href="#warsha-story">See what it does</a></div>
+<div class="row" style="margin-top:22px"><a class="btn" href="/warsha/">Design a part</a></div>
 </div></section>
 
 <style>
-.ch h2 [lang=ar],#warsha-story [lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0}
-#warsha-story{background:#0f2140;color:#f5f8ff;--rule:#355786;--soft:#b0c2df}#warsha-story .nut{width:64px;height:64px;display:block;margin:0 0 14px -8px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 56px;align-items:center}.top p{margin-top:16px;font-size:18px;max-width:48ch}
-#warsha-story img{display:block;width:100%;height:auto;border-radius:8px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}.three h3{margin:16px 0 6px}.three p,.why p{color:var(--soft);font-size:16px}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:28px 48px}.why h4{font:700 18px/1.3 Figtree,sans-serif;margin:0 0 6px}
-.next{background:#17427f;border-radius:10px;padding:clamp(20px,3vw,32px);margin-top:48px}.next p{margin-top:10px;max-width:80ch}
-@media(max-width:820px){.top,.three{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="warsha-story"><div class="in">
-<div class="top"><div><svg class="nut" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M50.00 85.00L23.15 75.00L23.15 55.00L50.00 45.00L76.85 55.00L76.85 75.00Z" stroke="#f2286f" stroke-width="15.50"/><path d="M50.00 82.00L23.15 72.00L23.15 52.00L50.00 42.00L76.85 52.00L76.85 72.00Z" stroke="#ff86ac" stroke-width="2.60"/><path d="M50.00 71.00L23.15 61.00L23.15 41.00L50.00 31.00L76.85 41.00L76.85 61.00Z" stroke="#ff5638" stroke-width="15.50"/><path d="M50.00 68.00L23.15 58.00L23.15 38.00L50.00 28.00L76.85 38.00L76.85 58.00Z" stroke="#ffa08a" stroke-width="2.60"/><path d="M50.00 57.00L23.15 47.00L23.15 27.00L50.00 17.00L76.85 27.00L76.85 47.00Z" stroke="#ff9430" stroke-width="15.50"/><path d="M50.00 54.00L23.15 44.00L23.15 24.00L50.00 14.00L76.85 24.00L76.85 44.00Z" stroke="#ffd08f" stroke-width="2.60"/></g></svg><h2>From an idea to a working circuit</h2>
-<p>Warsha takes a project the whole way in one place: the 3D part, the wiring, the code and the board. I designed it and built it with Claude Code.</p>
-<p>The name is Arabic for workshop, and the logo is a hex nut being 3D printed.</p></div>
-<img src="img/warsha-wiring.webp" width="1440" height="860" loading="lazy" alt="Warsha running a two-wheel robot: an ESP32, motor driver, motors, servo and distance sensor wired on a breadboard, with live readings below"></div>
-<div class="three">
-<div><img src="img/warsha-part.webp" width="1440" height="860" loading="lazy" alt="A device case in Warsha with sliders for every size"><h3>Design the part</h3><p>Describe it or start from a tested design, then drag the sliders. Warsha shows the size and the plastic it needs, and exports the print file.</p></div>
-<div><img src="img/warsha-radar.webp" width="1300" height="753" loading="lazy" alt="A radar project running in the simulation, with an ESP32, a servo, a distance sensor and a color screen"><h3>Wire it and run it</h3><p>It picks safe pins, lays the wires on a breadboard and runs the Arduino sketch. The radar here is a simulation, running before any part was bought.</p></div>
-<div><img src="img/warsha-pcb.webp" width="1440" height="860" loading="lazy" alt="The printed circuit board that Warsha made for the two-wheel robot"><h3>Make the board</h3><p>The same circuit becomes a soldered board or a printed one, with Gerber and KiCad files. The printed board is still in beta.</p></div>
-</div>
-<h3 class="sub">What makes it different</h3><div class="why" id="why"></div>
-<div class="next"><h3>Tested, with real builds still to come</h3><p>In the last full check, all 528 automatic tests passed and every electronics project ran in the simulator without an error. The next step is the workbench: building the projects with real parts, sending code to a real board and ordering the first printed circuit.</p></div>
-</div></section>
-
-<style>
-#play{background:var(--petrol)}#play .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 56px;align-items:start}#play .g>div>p{margin-top:16px;max-width:46ch}
-#pcb{display:block;width:100%;max-height:62vh;outline-offset:6px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:10px}
-#pcb text{font:700 13px Figtree,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#pcb path{fill:none;stroke-linecap:round;stroke-linejoin:round}#pcb .t0{stroke:#ffa064;stroke-width:11}#pcb .t1{stroke:#6cc9f2;stroke-width:11}#pcb.under .t0,#pcb.under .parts{opacity:.4}
-#pcb .rat{stroke:#f4ecdd;stroke-width:1.5;stroke-dasharray:3 6}#pcb .end{fill:none;stroke:#f4ecdd;stroke-width:3}#pcb .cur{fill:none;stroke:none}#pcb:focus-visible .cur{stroke:#fff;stroke-width:3}
-#pcb .lamp{fill:#5a2a2a}#pcb .glow,#pcb .hi{opacity:0}#pcb.live .lamp{fill:#ff5b4a}#pcb.live .glow{fill:#ff5b4a;opacity:.35}#pcb.live .hi{opacity:1}
-#pcb.live .lamp,#pcb.live .glow{animation:blink 1s steps(2,jump-none) infinite alternate}#pcb.live .spin{animation:spin 1.2s linear infinite}#pcb.live .ping{animation:ping .9s ease-in-out infinite alternate}
-@keyframes blink{from{opacity:.15}}@keyframes spin{to{transform:rotate(1turn)}}@keyframes ping{to{fill:#58b9e6}}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.pick button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid #4d8a8f;background:none;color:var(--bone);font:600 15px Figtree,sans-serif;cursor:pointer}.pick button:hover{border-color:var(--cop)}.pick [aria-pressed=true]{background:var(--cop);border-color:var(--cop);color:#1b0d04}
-#gsay{font-weight:600;min-height:3.1em}#gstat{color:var(--soft);font-size:16px}#play .row{margin-bottom:14px}#play [hidden]{display:none}#gkeys{font-size:15px;color:var(--soft)}
-@media(max-width:820px){#play .g{grid-template-columns:minmax(0,1fr)}}@media(hover:none){#gkeys{display:none}}
-</style>
-<section class="band" id="play"><div class="in g">
-<div><h2>Route a board yourself</h2>
-<p>This is the puzzle behind every circuit board I design. Join each pair of matching pads with copper, and never let two traces touch. Finish the board and it powers on.</p>
-<div class="pick" id="glv" role="group" aria-label="Choose a board"></div>
-<p id="gkeys">On a keyboard: arrow keys move, Enter picks up or puts down a trace, and L switches layer.</p></div>
-<div><div class="row"><button class="btn on" id="gnext" type="button">Next board</button><button class="btn" id="glay" type="button">Layer: top</button><button class="btn" id="gclr" type="button">Clear board</button></div>
-<svg id="pcb" tabindex="0" role="application" aria-label="Circuit board routing puzzle" aria-describedby="gsay gkeys"></svg>
-<p id="gsay" role="status" style="margin-top:14px"></p><p id="gstat"></p></div>
-</div></section>
-
-<style>
-#work{background:var(--ink)}.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:28px}.hd p{max-width:52ch;color:var(--soft)}
-#chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}#chips button{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--rule);background:none;color:var(--bone);font:600 15px Figtree,sans-serif;cursor:pointer}
-#chips button:hover{border-color:var(--cop)}#chips [aria-pressed=true]{background:var(--cop);border-color:var(--cop);color:#1b0d04}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:0 36px}
-#list li{border-top:1.5px solid var(--rule);padding:18px 0 22px;display:flex;flex-direction:column;gap:6px}
-#list p{font-size:16px;color:var(--soft)}#list small{font-size:14px;margin-top:auto;padding-top:4px}#list em{font-style:normal;font-weight:600;font-size:14px;color:var(--cop)}
+#work{background:var(--ink)}#doors{background:var(--deep)}#doors .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}#doors a{display:flex;flex-direction:column;justify-content:flex-end;min-height:250px;padding:26px;border-radius:14px;text-decoration:none;transition:transform .25s}#doors a:hover{transform:translateY(-6px)}#doors h3{font-size:clamp(24px,2.5vw,34px)}#doors p{margin-top:8px;font-size:16px}#doors svg{margin-bottom:auto;width:100%;max-width:230px;height:auto}
+@media(max-width:860px){#doors .in{grid-template-columns:minmax(0,1fr)}#doors a{min-height:190px}}@media(prefers-reduced-motion:reduce){#doors a:hover{transform:none}}
 </style>
 <section class="band" id="work"><div class="in">
-<div class="hd"><h2>Projects</h2><p>Finished work, and what’s on my bench right now. Pick a field to narrow it down.</p></div>
-<div id="chips" role="group" aria-label="Filter projects by field"></div><ul id="list" aria-live="polite"></ul>
+<div class="hd"><h2>Projects</h2><a class="btn on" href="/projects/">See all 32 projects</a></div>
+<!--cards--><ul class="cards"><li data-f="0"><a href="/projects/robot-dog/"><span class="pic" style="--c:#0a4247"><img src="/img/p/robot-dog.webp" width="900" height="600" loading="lazy" alt=""></span><h3>Robot dog</h3><em>Completed</em><p>A walking quadruped with 12 servos, its own calibration screen, inverse kinematics and a trot gait.</p></a></li>
+<li data-f="0"><a href="/projects/humanoid/"><span class="pic" style="--c:#0a4247"><img src="/img/p/humanoid.webp" width="900" height="600" loading="lazy" alt=""></span><h3>Humanoid robot</h3><em>Completed</em><p>A full humanoid made from 3D-printed and machined parts. It started from InMoov, the open-source robot by Gaël Langevin, and I modified it from there.</p></a></li>
+<li data-f="3"><a href="/projects/auticare/"><span class="pic" style="--c:#5c213a"><img src="/img/p/auticare.webp" width="900" height="600" loading="lazy" alt=""></span><h3>AutiCare robot</h3><em>RoboRAVE International finalist</em><p>An interactive robot that supports children with autism through emotion recognition and social play.</p></a></li>
+<li data-f="1"><a href="/projects/drone-rover-survey/"><span class="pic" style="--c:#0b3c6b"><img src="/img/p/drone-rover-survey.webp" width="900" height="600" loading="lazy" alt=""></span><h3>Drone and rover survey system</h3><em>2024 to 2026</em><p>A ground rover and a drone that inspect hazardous places together and stream live sensor data.</p></a></li>
+<li data-f="3"><a href="/projects/exocare/"><span class="pic" style="--c:#5c213a"><img src="/img/p/exocare.webp" width="900" height="600" loading="lazy" alt=""></span><h3>EXOCARE rehabilitation arm</h3><em>Completed</em><p>A powered arm support with muscle and force sensing, controlled from its own web app.</p></a></li>
+<li data-f="1"><a href="/projects/river-cleaner/"><span class="pic" style="--c:#0b3c6b"><img src="/img/p/river-cleaner.webp" width="900" height="600" loading="lazy" alt=""></span><h3>River cleaner boat</h3><em>Completed</em><p>A litter-collecting boat with a conveyor ramp and a sensor that knows when the bin is full.</p></a></li>
+<li data-f="6"><a href="/projects/cnc-mill/"><span class="pic" style="--c:#5f4307"><img src="/img/p/cnc-mill.webp" width="900" height="600" loading="lazy" alt=""></span><h3>3-axis CNC mill</h3><em>2024</em><p>Designed and built from the frame up, accurate to ±0.2 mm. It cut the academy’s outside fabrication costs by 60%.</p></a></li>
+<li data-f="4"><a href="/projects/water-analyzer/"><span class="pic" style="--c:#28491f"><img src="/img/p/water-analyzer.webp" width="900" height="600" loading="lazy" alt=""></span><h3>Green Irrigation water analyzer</h3><em>Completed</em><p>A phone-sized device that checks pH, turbidity and dissolved solids on a custom single-layer board.</p></a></li>
+<li data-f="6"><a href="/projects/paradox-kits/"><span class="pic" style="--c:#5f4307"><img src="/img/p/paradox-kits.webp" width="900" height="600" loading="lazy" alt=""></span><h3>Paradox kits</h3><em>2026</em><p>Ten educational machines for grades 1 to 10, with printed parts, firmware and an offline learning app.</p></a></li></ul><!--/cards-->
 </div></section>
-
-<style>
-#resume{background:var(--deep)}.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:56px}
-.nums b{display:block;font:750 clamp(27px,4vw,52px)/1 Archivo,sans-serif;font-stretch:118%;color:var(--cop)}.nums span{display:block;margin-top:8px;font-size:16px}
-.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 36px;border-top:1.5px solid var(--rule);padding:24px 0}.job time{font-weight:600;color:var(--cop)}
-.job h4{margin:2px 0 10px;font-weight:500;font-size:17px;color:var(--soft)}.job li{padding-left:18px;position:relative;margin-bottom:6px;max-width:76ch}.job li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--cop)}
-.sub{margin:56px 0 20px;font-size:clamp(24px,2.6vw,32px)}.tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px}
-@media(min-width:820px){.two{grid-template-columns:1fr 1fr}.two li:last-child:nth-child(odd){grid-column:1/-1}}.tw li{border-top:1.5px solid var(--rule);padding:14px 0}.tw b{display:block}.tw span{color:var(--soft);font-size:16px}
-@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="resume"><div class="in">
-<div class="hd"><h2>Resume</h2><button class="btn" id="copycv" type="button">Copy resume as text</button></div>
-<div class="nums"><div><b>2nd</b><span>IEEE Region 8 Humanitarian Hackathon, Kraków 2026</span></div><div><b>200+</b><span>students taught robotics and embedded systems</span></div><div><b>10+</b><span>robotics competitions with student teams</span></div><div><b>±0.2 mm</b><span>accuracy on the CNC mill I designed and built</span></div></div>
-<h3 class="sub" style="margin-top:0">Experience</h3><div id="jobs"></div>
-<h3 class="sub">Leadership and judging</h3><ul class="tw two" id="lead"></ul>
-<h3 class="sub">Skills</h3><ul class="tw" id="skills"></ul>
-<h3 class="sub">Awards and competitions</h3><ul class="tw two" id="awards"></ul>
-<h3 class="sub">Education and languages</h3><ul class="tw" id="edu"></ul>
+<section class="band" id="doors"><div class="in">
+<a href="/play/" style="background:#0d6a5c"><svg viewBox="0 0 230 90" aria-hidden="true"><path d="M20 20H90V66H150" fill="none" stroke="#ffa064" stroke-width="10" stroke-linejoin="round"/><path d="M20 66H60M120 20H205V66" fill="none" stroke="#6cc9f2" stroke-width="10" stroke-linejoin="round"/><g fill="#e8b04e"><circle cx="20" cy="20" r="13"/><circle cx="150" cy="66" r="13"/><circle cx="20" cy="66" r="13"/><circle cx="60" cy="66" r="13"/><circle cx="120" cy="20" r="13"/><circle cx="205" cy="66" r="13"/></g></svg><h3>Route a board</h3><p>A circuit puzzle in four levels. Finish it and it powers on.</p></a>
+<a href="/roadmap/" style="background:#0a4247"><svg viewBox="0 0 230 90" aria-hidden="true"><path d="M20 70C70 70 60 20 110 20S160 66 210 40" fill="none" stroke="#f08a4b" stroke-width="8"/><g fill="#081a1c" stroke="#e8b04e" stroke-width="7"><circle cx="20" cy="70" r="11"/><circle cx="110" cy="20" r="11"/><circle cx="210" cy="40" r="11"/></g></svg><h3>Your robotics roadmap</h3><p>Pick what you want to make and get the steps to build it.</p></a>
+<a href="/resume/" style="background:#f08a4b;color:#1b0d04"><svg viewBox="0 0 230 90" aria-hidden="true"><g fill="#1b0d04"><rect x="0" y="6" width="150" height="14" rx="3"/><rect x="0" y="34" width="210" height="8" rx="3"/><rect x="0" y="52" width="180" height="8" rx="3"/><rect x="0" y="70" width="196" height="8" rx="3"/></g></svg><h3>Resume</h3><p>Experience, judging, skills and awards, on one page.</p></a>
 </div></section>
 
 <style>
@@ -193,32 +122,13 @@ h1{font-size:clamp(34px,10.4vw,44px)}.ch h2{font-size:clamp(29px,8.4vw,38px)}.ch
 <p>I founded Paradox Academy in Alexandria so students could learn robotics, electronics and AI with real machines in their hands.</p>
 <p>Its kit line gives every grade from 1 to 10 its own machine: 62 printable parts in total, real electronics, and bilingual Arabic and English lessons.</p>
 <p>I’ve also mentored teams in Robofest, SeaPerch, MATE ROV and RoboRAVE.</p>
-<a class="btn" href="https://paradoxacademy.org">Visit paradoxacademy.org</a></div>
+<div class="row"><a class="btn" href="/projects/paradox-kits/">Open the kits</a><a class="btn" href="https://paradoxacademy.org">Visit the academy</a></div></div>
 <ul id="kits" aria-label="Paradox kits by grade"></ul>
 </div>
 <div class="in" id="teams"><h3>My FIRST LEGO League teams</h3><div>
 <div><b>2026–27, BIOGLOW</b><h4>Team Veg</h4><p>A new team of ten, working in three groups. They built their SPIKE Prime robot on Greatbilder’s Base V2 design, put together their own competition table, and are learning Python and Arduino on the side.</p></div>
 <div><b>2025–26, UNEARTHED</b><h4>Rover and drone that look underground</h4><p>For their innovation project, the students paired a rover with a drone to find underground cavities. A regular shape can be a sign of something people built, and a place for archaeologists to look.</p></div>
 </div></div></section>
-
-<style>
-#roadmap{background:var(--deep)}#roadmap .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px 72px;align-items:start}#roadmap .g p{max-width:48ch}
-#roadmap h3{margin-top:28px}#roadmap .pick{margin:12px 0 0}#roadmap .row{margin-top:32px}
-#steps{position:relative}#steps li{position:relative;padding:0 0 34px 56px}
-#steps li::before{content:"";position:absolute;left:14px;top:16px;bottom:-16px;width:8px;background:var(--cop)}#steps li:last-child::before{display:none}
-#steps li>i{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);border:8px solid #e8b04e}#steps li:last-child>i{background:var(--cop)}
-#steps h4{font:700 21px/1.3 Figtree,sans-serif;margin:3px 0 6px}#steps b{color:var(--cop)}#steps p+p{margin-top:6px}#steps small{display:block;margin-top:6px;font-size:15px;color:var(--soft)}
-@media(max-width:820px){#roadmap .g{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="roadmap"><div class="in g">
-<div><h2>Your robotics roadmap</h2>
-<p style="margin-top:16px">Pick what you want to make and where you’re starting. Every step ends with something you build, because that’s how I teach.</p>
-<h3 id="rg">What do you want to make?</h3><div class="pick" id="goal" role="group" aria-labelledby="rg"></div>
-<h3 id="rl">Where are you now?</h3><div class="pick" id="level" role="group" aria-labelledby="rl"></div>
-<div class="row"><button class="btn on" id="cproad" type="button">Copy my roadmap</button><a class="btn" href="#consult">Ask me about it</a></div>
-<p id="rsay" role="status" style="margin-top:14px;color:var(--soft)"></p></div>
-<ol id="steps" style="margin:0;padding:0;list-style:none"></ol>
-</div></section>
 
 <style>
 #consult{background:var(--ink)}.c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px 72px;align-items:start}#consult .tw{grid-template-columns:minmax(0,1fr);margin-top:26px}
@@ -250,99 +160,13 @@ input,select,textarea{font:16px Figtree,sans-serif;color:var(--bone);background:
 <small>© 2026 Esmail Eldeeb, Alexandria, Egypt. The 3D machines are illustrations of my projects, not their CAD files.</small>
 </div></footer>
 
-<script>
-{
-/* ---------- CONTENT: edit these lists to update the site ---------- */
-const FIELDS=["Robots","Marine and field","Electronics","Health and assistive","Agriculture","Software and AI","Machines and making"];
-/* name, field number, when, what it is, built with */
-const WORK=[
-["Robot dog",0,"In development","A walking quadruped with 12 servos, its own calibration screen, inverse kinematics and a trot gait.","ESP32, PCA9685, C++"],
-["Voice-controlled robot car",0,"In development","A Raspberry Pi 5 rover with LiDAR and a camera that you drive by talking to a web page.","Raspberry Pi 5, LD06 LiDAR, ESP32"],
-["Robot vacuum",0,"In development","A two-wheel cleaner that covers a room in zigzags and watches for walls, drops and flames.","ESP32, L298N, ultrasonic and IR sensors"],
-["Self-parking car",0,"In development","A small car that measures a gap and steers itself into the space.","ESP32, HC-SR04, MPU6050"],
-["AutiCare robot",3,"2025","An interactive robot that supports children with autism through emotion recognition and social play. RoboRAVE International finalist.","Python, OpenCV, TensorFlow"],
-["Drone and rover survey system",1,"2024 to 2026","A ground rover and a drone that inspect hazardous places together and stream live sensor data.","ESP32, Python, RF, OpenCV"],
-["River cleaner boat",1,"In development","A litter-collecting boat with a conveyor ramp and a sensor that knows when the bin is full.","ESP32, ultrasonic sensing"],
-["Pothole camera",1,"In development","A car-mounted wide-angle camera that streams the road to a laptop to spot potholes.","Raspberry Pi, Camera Module 3"],
-["EXOCARE rehabilitation arm",3,"In development","A powered arm support with muscle and force sensing, controlled from its own web app.","ESP32, EMG, React, FastAPI"],
-["Basira",3,"In development","A wearable aid for blind people. Ultrasound warns that something is ahead, and a camera says what it is.","Raspberry Pi Zero W, computer vision"],
-["Brainwave-controlled robots",3,"2024","EEG signals for focus and relaxation drive a robotic arm and a vehicle in under 100 ms.","Python, SciPy, Arduino"],
-["FlexSound glove",3,"In development","A sensor glove that turns finger bends into sounds.","ESP32, flex sensors, MPU6050"],
-["Smart pharmacy",2,"2024 to 2025","RFID patient ID, prescription lookup and automatic dispensing. Cut simulated dispensing errors by about 80%.","ESP32, MySQL, Flask"],
-["Smart home system",2,"Completed","Six home subsystems running from one live web dashboard.","ESP32, WebSocket"],
-["Boxing arcade board",2,"In development","A controller board for an arcade punching game, with card readers and punch sensors.","EasyEDA, RFID"],
-["Flood early-warning system",2,"In development","Water-level monitoring that raises an alarm early, with AI prediction being added.","Arduino, level sensing"],
-["Green Irrigation water analyzer",4,"In development","A phone-sized device that checks pH, turbidity and dissolved solids on a custom single-layer board.","ESP32, custom PCB, 3D-printed case"],
-["AGRIVOLTAIX digital twin",4,"In development","A 3D simulation of a solar-powered farm with weather, irrigation, batteries and drones.","React, Three.js"],
-["Plant disease detection",4,"2024","Spots 10 plant diseases from a live camera, with over 87% accuracy after training on 5,000+ images.","MobileNetV2, Raspberry Pi"],
-["Smart desert farming",4,"2024 to 2025","Automated irrigation with Azolla as a natural fertilizer. Certified by the Lawrence Institute, USA.","Arduino, soil and climate sensors"],
-["Warsha",5,"2026","My desktop workshop for 3D parts and circuits, with a live simulator, board design and 167 ready projects.","Electron, OpenSCAD, Three.js, Claude API, Ollama"],
-["Supermarket management system",5,"2026","Point of sale, stock, suppliers, debts and reports in Arabic and English.","Web app"],
-["Smart classroom platform",5,"In development","Wearable bands and camera vision that report attendance, posture and vital signs.","ESP32-C6, MediaPipe, FastAPI"],
-["Predictive classification model",5,"2024","Trained on 10,000+ samples to a 91% F1 score, then served to IoT devices through an API.","scikit-learn, Flask"],
-["3-axis CNC mill",6,"2024","Designed and built from the frame up, accurate to ±0.2 mm. Cut the academy’s outside fabrication costs by 60%.","Fusion 360, GRBL, NEMA17"],
-["3D printing workshop",6,"2023 to now","A small business making robot parts, teaching models and client pieces from 50+ original designs.","Fusion 360, FDM printing"],
-["Paradox kits",6,"2026","Ten educational machines for grades 1 to 10, with printed parts, firmware and an offline learning app.","OpenSCAD, Arduino, ESP32, Electron"]];
-const JOBS=[
-["2025 to now","Founder and CEO","Paradox Academy, Alexandria",["Founded an academy that teaches robotics, embedded systems and AI through hands-on projects.","Designed a line of 10 kits with 62 printable parts, firmware, a bilingual learning platform and a Windows app.","Wrote the catalog, kit datasheets and student manuals."]],
-["Jan 2021 to now","FLL coach, formerly CTO","Techno Kids / Techno Future, Alexandria",["Coach FIRST LEGO League teams in robot design, programming and strategy.","As CTO, built a six-track curriculum for 200+ students and managed 8+ instructors.","Took student teams to 10+ competitions, and ran operations for 50+ international teams at the TechnoXian World Robotics Championship in India."]],
-["Dec 2023 to Apr 2025","Quality Manager","STEM Zone, Egypt",["Built an ISO-aligned quality management system across every department.","Ran audits and set up corrective-action procedures.","Trained 15+ technical and administrative staff."]]];
-const LEAD=[["Head of Robotics, IEEE Pharos University","Mar 2025 to Mar 2026. Ran workshops for 100+ students and mentored 40+ members."],["Technical Judge, Bibliotheca Alexandrina","Feb 2023 to Aug 2025. Judged 5+ STEM and robotics competitions."],["Head of Robotics, Google Developer Student Club","Jan 2023 to May 2024. Hands-on workshops for 60+ members."],["Head of Robotics, Hult Prize at Pharos University","Jan to Jul 2024. Guided teams building social-impact technology."]];
-const SKILLS=[["Embedded systems","C and C++, ESP32 and ESP32-S3, Arduino, AVR, Raspberry Pi, SPI, I²C, UART"],["Electronics and PCB","KiCad, EasyEDA, schematic and layout, Gerbers and BOM, sensor front ends, power design"],["Robotics and motion","Inverse kinematics, servo control, GRBL and G-code, stepper drives, ROVs, drones, basic ROS"],["Mechanical design","Fusion 360, OpenSCAD, Tinkercad, 3D printing, CNC machining, rapid prototyping"],["AI and computer vision","Python, OpenCV, YOLOv8, MediaPipe, TensorFlow and Keras, scikit-learn"],["Software","React, Three.js, Node.js, Flask, FastAPI, PySide6, MySQL, Git, MATLAB"]];
-const AWARDS=[["2nd place, IEEE Region 8 Humanitarian Hackathon","Kraków, Poland, 2026, with FarmBot CNC"],["Finalist, RoboRAVE International","Japan, with AutiCare"],["Lawrence Institute certification, USA","Smart Farming and Desert Agriculture project"],["Operations Manager, TechnoXian World Robotics Championship","India"],["Coach and mentor","FIRST LEGO League, Robofest, MATE ROV, SeaPerch, RoboRAVE"]];
-const EDU=[["B.Sc. Computer Science, Pharos University in Alexandria","2022 to 2027 (expected). GPA 3.4 out of 4.0."],["Arabic and English","Native Arabic, professional working English"]];
-const KITS=[["Paradox Bee","Arduino Nano"],["Circuit Garden","Circuit tiles, no code"],["Light and Sound Lab","Arduino Nano"],["Robo-Pet","Arduino Nano"],["Explorer Rover","Arduino Nano"],["Weather and Garden Station","Arduino Nano"],["Smart Home","ESP32"],["Robotic Arm","ESP32"],["Self-Driving Car","ESP32"],["Vision AI Sorter","ESP32"]];
-const HELP=[["Robotics and motion","Choosing motors and drivers, robot arms, rovers, walking robots and ROVs"],["Circuit boards and electronics","Schematics, PCB layout, power, and faults you can’t find"],["Firmware and IoT","ESP32, Arduino and Raspberry Pi code, sensors and dashboards"],["CAD, 3D printing and CNC","Enclosures, mechanisms and parts ready to print or cut"],["AI and computer vision","Detection and classification that runs on small hardware"],["Competitions and STEM programs","Team coaching, robot strategy and curriculum design"]];
-
-/* Roadmap. GOALS: name, letter. ROAD: title, why, what to build, your example, hardest starting level that still needs it (0 new, 1 used Arduino, 2 built something), goals it belongs to */
-const GOALS=[["A robot that moves","r"],["A circuit board","p"],["A smart device","i"],["A machine that sees","v"],["A competition team","c"]];
-const LEVELS=["I’m new to this","I’ve used an Arduino","I’ve built a robot or device"];
-const ROAD=[
-["Circuits on a breadboard","Voltage, current and resistors make sense once you can touch them.","a lamp with a switch, then a dimmer.","",0,"rpivc"],
-["Your first Arduino code","Inputs, outputs, loops and conditions. That’s enough to make things react.","a traffic light with a button for people to cross.","",0,"rpivc"],
-["Sensors that make decisions","A robot is only as good as what it can measure.","a parking alarm that beeps faster as you get closer.","",1,"rpivc"],
-["CAD and 3D printing","Design your own parts so you’re not stuck with what the shop has.","a case where the board, the screws and the cables all fit.","3-axis CNC mill",1,"rpc"],
-["Motors and power","Drivers, batteries and why a robot resets when its wheels start.","a two-wheel base that drives, turns and stops cleanly.","Explorer Rover kit",1,"rc"],
-["ESP32 and Wi-Fi","Put your project on the network and control it from a phone.","a web page that shows a sensor and switches a lamp.","Smart home system",1,"riv"],
-["Reading the rules","Points come from strategy first and the robot second.","a mission plan that ranks every task by points and risk.","",2,"c"],
-["Feedback control","Measure the error, correct it, repeat.","a rover that holds a straight line when you push it.","Humanoid robot",2,"rc"],
-["Inverse kinematics","Tell the foot or the gripper where to go and let the maths move the joints.","one leg or arm that reaches the point you ask for.","Robot dog",2,"r"],
-["Schematics in KiCad","Draw the circuit properly before you draw the board.","the schematic of something you already have on a breadboard.","",2,"pi"],
-["Laying out the board","Placement, traces, ground and vias. Try the routing puzzle on this page first.","a small two-layer sensor board.","Neper’s Eye sensor board",2,"p"],
-["Order, solder and test","The first board always teaches you something.","your own board, powered up and tested one section at a time.","",2,"p"],
-["Data and alerts","A device is useful when somebody acts on what it says.","a live dashboard that warns you before something goes wrong.","Flood early-warning system",2,"i"],
-["Python for machines","Read files, talk to a serial port and control hardware from a computer.","a script that logs a sensor and draws the graph.","",2,"v"],
-["Seeing with OpenCV","Find colors, shapes and movement before you reach for AI.","a camera that follows a colored ball.","Pothole camera",2,"v"],
-["Train a model and run it small","Collect pictures, train, then test on ones the model has never seen.","a sorter that recognizes three objects on a Raspberry Pi.","Plant disease detection",2,"v"],
-["Reliability","A robot that works once isn’t ready.","ten good runs in a row, with every failure written down.","Team Veg",2,"c"],
-["Solve one real problem","Find one person with a problem, and build something they’ll keep using.","the project you’ll be proud to show.","FarmBot CNC",2,"rpivc"]];
-const WHY=[["The AI never changes your project by itself","It proposes, Warsha test-builds the part, and you decide whether to apply it."],["Tested designs come first","Warsha starts from a design that already works and asks the AI only for the sizes, so even a small offline model can help."],["No AI when the request is clear","A plain size change is answered at once, with no model at all."],["Its own Arduino simulator","The sketch runs inside the app, offline, with no compiler to install."]];
-const $=i=>document.getElementById(i),two=a=>a.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
-const dev=w=>+(w[2]==="In development");let cur=-1;const names=["All projects",...FIELDS];
-const draw=()=>{$('chips').innerHTML=names.map((n,i)=>`<button type="button" data-i="${i-1}" aria-pressed="${i-1===cur}">${n}</button>`).join('');
-$('list').innerHTML=[...WORK].sort((a,b)=>dev(a)-dev(b)).filter(w=>cur<0||w[1]===cur).map(w=>`<li><em>${w[2]}</em><h3>${w[0]}</h3><p>${w[3]}</p><small>${w[4]}</small></li>`).join('')};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;draw();$('chips').querySelector('[aria-pressed=true]').focus()};draw();
-$('jobs').innerHTML=JOBS.map(j=>`<div class="job"><time>${j[0]}</time><div><h3>${j[1]}</h3><h4>${j[2]}</h4><ul>${j[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
-$('why').innerHTML=WHY.map(w=>`<div><h4>${w[0]}</h4><p>${w[1]}</p></div>`).join('');$('lead').innerHTML=two(LEAD);$('skills').innerHTML=two(SKILLS);$('awards').innerHTML=two(AWARDS);$('edu').innerHTML=two(EDU);$('help').innerHTML=two(HELP);
-$('kits').innerHTML=KITS.map((k,i)=>`<li><b>${i+1}</b><strong>${k[0]}</strong><span>${k[1]}</span></li>`).join('');
-$('topic').innerHTML=[...HELP.map(h=>h[0]),"Something else"].map(t=>`<option>${t}</option>`).join('');
-
-const copy=async(t,btn)=>{const was=btn.dataset.t||(btn.dataset.t=btn.textContent);try{await navigator.clipboard.writeText(t);btn.textContent="Copied"}catch{btn.textContent="Couldn’t copy"}setTimeout(()=>btn.textContent=was,1800)};
-const text=()=>`Hi Esmail, I'd like a consultation.\n${$('who').value.trim()?`Name: ${$('who').value.trim()}\n`:''}Topic: ${$('topic').value}\nStage: ${$('phase').value}${$('more').value.trim()?`\n\n${$('more').value.trim()}`:''}`;
-const sync=()=>{$('msg').textContent=text();$('wa').href='https://wa.me/201120067328?text='+encodeURIComponent(text())};
-$('ask').addEventListener('input',sync);$('ask').addEventListener('change',sync);$('ask').onsubmit=e=>e.preventDefault();$('cp').onclick=e=>copy(text(),e.currentTarget);sync();
-let goal=0,level=0;const road=()=>ROAD.filter(s=>s[4]>=level&&s[5].includes(GOALS[goal][1]));
-const plan=()=>{const pick=(id,a,on)=>$(id).innerHTML=a.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===on}">${n}</button>`).join('');pick('goal',GOALS.map(g=>g[0]),goal);pick('level',LEVELS,level);
-$('steps').innerHTML=road().map(s=>`<li><i></i><h4>${s[0]}</h4><p>${s[1]}</p><p><b>Build:</b> ${s[2]}</p>${s[3]?`<small>My example: ${s[3]}</small>`:''}</li>`).join('');$('rsay').textContent=`${road().length} steps, ending with a real project.`};
-$('goal').onclick=$('level').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=e.currentTarget;if(w.id==='goal')goal=+b.dataset.i;else level=+b.dataset.i;plan();w.children[b.dataset.i].focus()};plan();
-$('cproad').onclick=e=>copy(`My robotics roadmap: ${GOALS[goal][0]}\n\n`+road().map((s,i)=>`${i+1}. ${s[0]}\n   Build: ${s[2]}`).join('\n')+'\n\nBy Esmail Eldeeb, https://esmaileldeeb.vercel.app/#roadmap',e.currentTarget);
-const sec=(t,a)=>`\n${t.toUpperCase()}\n`+a.map(([b,s])=>`${b}: ${s}`).join('\n')+'\n';
-$('copycv').onclick=e=>copy(`ESMAIL ELDEEB\nRobotics and embedded systems engineer. Founder and CEO of Paradox Academy.\nAlexandria, Egypt | +20 112 006 7328 | esmail@paradoxacademy.org | linkedin.com/in/esmail-eldeeb-8996ab17a | github.com/Esmaileldeeb\n\nEXPERIENCE\n`+JOBS.map(j=>`${j[1]}, ${j[2]} (${j[0]})\n${j[3].map(x=>'- '+x).join('\n')}`).join('\n\n')+'\n'+sec('Leadership and judging',LEAD)+sec('Skills',SKILLS)+sec('Awards and competitions',AWARDS)+sec('Selected projects',[["FarmBot CNC","Gantry farming robot. 2nd place, IEEE Region 8 Humanitarian Hackathon, 2026."],["Humanoid robot","18 degrees of freedom, inverse kinematics, IMU balance."],["Neper's Eye sensor board","114-part KiCad design that measures 7 heavy metals in crops."],...WORK.filter(w=>w[2]!=="In development").map(w=>[w[0],w[3]])])+sec('Education and languages',EDU),e.currentTarget);
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<script src="three.min.js"></script>
-<script src="machines.js"></script>
-<script src="game.js"></script>
+<script src="/projects.js"></script>
+<script src="/site.js"></script>
+<script src="/nav.js"></script>
+<script>/* old links to sections that now have their own page */{const u={"#play":"/play/","#resume":"/resume/","#roadmap":"/roadmap/","#warsha-story":"/warsha/"}[location.hash];if(u)location.replace(u)}</script>
+<script src="/three.min.js"></script>
+<script src="/kit.js"></script>
+<script src="/models.js"></script>
+<script src="/machines.js"></script>
 </body>
 </html>

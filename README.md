@@ -4,24 +4,22 @@
 
 # Portfolio
 
-My personal site, live at **[esmaileldeeb.vercel.app](https://esmaileldeeb.vercel.app/)**. It presents my robotics and embedded systems work through eight 3D machines built from one shared pool of parts. As you scroll, each machine comes apart and its pieces fly into place as the next one.
+My personal site, live at **[esmaileldeeb.vercel.app](https://esmaileldeeb.vercel.app/)**. It presents my robotics and embedded systems work through interactive 3D models.
 
 ## Features
 
-- **Eight animated machines:** robot dog, FarmBot, ROV, competition robot, humanoid, sensor board, 3D printer and robotic arm
-- **Modelled in code:** every machine is made of boxes and cylinders drawn with instanced meshes, so there are no 3D model files to download
-- **Touch and mouse control:** swipe to turn a machine, with a separate scroll layout for phones
-- **Considerate by default:** respects reduced-motion settings, pauses when out of view, and still works as a page if WebGL is unavailable
-- **Three project pages with working demos:** water plants with the FarmBot, resize a case and download its STL in Warsha, and take the Neper's Eye board apart
-- **Route a board:** a four-level circuit board routing puzzle with two layers and vias, playable by touch, mouse or keyboard
+- **32 project pages,** each with a 3D model you can turn, start and stop
+- **Eight machines on the home page** built from one shared pool of parts. As you scroll, each one comes apart and becomes the next
+- **Hands-on demos:** water plants with the FarmBot, resize a case and download its STL in Warsha, and take the Neper's Eye board apart
+- **Realistic materials drawn in code:** printed layers, brushed metal, wood grain, circuit boards and solar cells, with no 3D files to download
+- **Menu with project search,** and pictures that carry over from page to page
+- **Route a board:** a four-level circuit puzzle, playable by touch, mouse or keyboard
 - **Robotics roadmap** that adapts to the visitor's goal and starting level
-- **Project list** that filters by field
-- **Resume** that copies as plain text
-- **Consultation form** that prepares a WhatsApp message; nothing is sent until the visitor presses send
+- **Considerate by default:** respects reduced-motion settings, pauses when out of view, and shows pictures if WebGL is unavailable
 
 ## Setup
 
-There is no build step and nothing to install. Serve the folder with any static server:
+There is nothing to install. Serve the folder with any static server:
 
 ```bash
 git clone https://github.com/Esmaileldeeb/portfolio.git
@@ -33,37 +31,36 @@ Then open <http://localhost:8000>.
 
 ## Usage
 
-Most of the content lives in plain lists near the bottom of `index.html`, under the comment `CONTENT: edit these lists to update the site`:
+**Projects** live in `projects.js`. After editing it, rebuild the pages and sitemap:
 
-| List | What it controls |
-|:--|:--|
-| `WORK`, `FIELDS` | Projects and their filter buttons |
-| `JOBS`, `LEAD` | Experience, leadership and judging |
-| `SKILLS`, `AWARDS`, `EDU` | The rest of the resume |
-| `KITS` | Paradox kits by grade |
-| `HELP` | Consultation topics |
-| `GOALS`, `LEVELS`, `ROAD` | The robotics roadmap |
+```bash
+node tools/build.js
+```
 
-The puzzle boards are the `LEVELS` list at the top of `game.js`. Each machine is a function in `machines.js`. The background colour of a section comes from its `data-w` attribute in `index.html`.
+A new project also needs a model in `models.js` and a picture in `img/p/`. `tools/cards.js` takes the picture with Playwright.
+
+**Everything else** (resume, teaching, roadmap, consultation topics) is in the lists at the top of `site.js`. The puzzle boards are the `LEVELS` list at the top of `game.js`.
 
 ## Project structure
 
 ```text
 .
-├── index.html        Page, styles and content
-├── machines.js       3D machines and scroll animation
-├── farmbot/          FarmBot page and gantry demo
-├── warsha/           Warsha page and parametric case
-├── neper-eye/        Neper's Eye page and board demo
-├── studio.js         Lights, camera, materials and shapes for the project pages
-├── project.css       Styles for the project pages
-├── game.js           Circuit board routing puzzle
-├── three.min.js      Three.js r128
-├── img/              Warsha screenshots and share image
-├── assets/           README screenshot
-├── favicon.svg/.png
-├── robots.txt
-└── sitemap.xml
+├── index.html        Home page
+├── projects/         Generated project pages (edit projects.js, not these)
+├── farmbot/ warsha/ neper-eye/   Hand-made project pages with their own demos
+├── resume/ play/ roadmap/
+├── projects.js       Every project: text, tools, model and links
+├── site.js           Resume, teaching, roadmap and consultation content
+├── kit.js            Shapes, materials and lighting for the 3D models
+├── models.js         The 3D models
+├── machines.js       Home page scroll animation
+├── viewer.js         Model viewer on the project pages
+├── studio.js         Scene used by the three hand-made demos
+├── game.js           Circuit board puzzle
+├── nav.js, *.css     Menu and styles
+├── tools/            Page builder and card photographer
+├── img/, assets/     Pictures
+└── three.min.js      Three.js r128
 ```
 
 <!-- TODO: add a Roadmap section when you have planned work to list -->
@@ -74,5 +71,6 @@ The code is released under the [MIT License](LICENSE). My name, logo, resume tex
 
 ## Credits
 
+- The humanoid robot started from [InMoov](https://inmoov.fr) by Gaël Langevin
 - [Three.js](https://threejs.org/) (MIT)
 - [Archivo](https://fonts.google.com/specimen/Archivo), [Figtree](https://fonts.google.com/specimen/Figtree) and [IBM Plex Sans Arabic](https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic) from Google Fonts

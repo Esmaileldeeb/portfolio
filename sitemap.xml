@@ -1,7 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://esmaileldeeb.vercel.app/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/resume/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/play/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/roadmap/</loc></url>
   <url><loc>https://esmaileldeeb.vercel.app/farmbot/</loc></url>
-  <url><loc>https://esmaileldeeb.vercel.app/warsha/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/robot-dog/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/humanoid/</loc></url>
   <url><loc>https://esmaileldeeb.vercel.app/neper-eye/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/warsha/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/deep-void-rov/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/lego-robots/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/voice-rover/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/robot-vacuum/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/self-parking-car/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/auticare/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/drone-rover-survey/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/river-cleaner/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/pothole-camera/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/exocare/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/basira/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/brainwave-robots/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/flexsound-glove/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/smart-pharmacy/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/smart-home/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/boxing-arcade/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/flood-warning/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/water-analyzer/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/agrivoltaix/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/plant-disease/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/desert-farming/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/supermarket/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/smart-classroom/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/predictive-model/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/cnc-mill/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/3d-printing/</loc></url>
+  <url><loc>https://esmaileldeeb.vercel.app/projects/paradox-kits/</loc></url>
 </urlset>

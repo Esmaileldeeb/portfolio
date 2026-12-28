@@ -14,13 +14,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="/project.css"><link rel="stylesheet" href="/nav.css">
 <style>:root{--world:#74351a}
 .pk{display:flex;flex-wrap:wrap;gap:8px}.pk button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid #c98d6d;background:none;color:var(--bone);font:600 15px Figtree,sans-serif;cursor:pointer}.pk button:hover{border-color:var(--bone)}.pk [aria-pressed=true]{background:var(--bone);border-color:var(--bone);color:#3a1709}
 #card{min-height:7.6em;margin:20px 0 8px}#card p{margin-top:6px}.lift{display:block;font-weight:600;font-size:16px;max-width:460px}.lift input{display:block;width:100%;height:32px;margin:0;accent-color:var(--cop)}</style>
 </head>
 <body>
-<nav class="nav" aria-label="Main"><b><a href="../"><img src="../favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a class="x" href="../#work">Projects</a><a href="../#resume">Resume</a><a href="../#consult">Consulting</a></nav>
+<nav class="nav" aria-label="Main"><b><a href="/"><img src="/favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a href="/projects/">Projects</a><a href="/resume/">Resume</a><a href="/play/">Play</a><a href="/roadmap/">Roadmap</a><a href="/#consult">Consulting</a><button type="button" data-menu><i></i>Menu</button><span id="bar"></span></nav>
 <main>
 <section class="hero"><div><h1>Neper’s Eye</h1><p class="lead">A circuit board for a field device that measures heavy metals in crops. Take it apart, or pick a section to see what it does.</p>
 <div class="pk" id="picks" role="group" aria-label="Sections of the board"><button type="button" data-k="all">Whole stack</button><button type="button" data-k="esp">ESP32-S3</button><button type="button" data-k="sense">Sensor inputs</button><button type="button" data-k="power">Power</button><button type="button" data-k="pi">Raspberry Pi 5</button></div>
@@ -31,12 +31,13 @@
 <section class="band dark"><div class="duo"><div><h2>Two computers, two jobs</h2></div><div><p>The ESP32-S3 runs the measurement. The Raspberry Pi 5 does the thinking. Keeping them apart means the readings stay on time, even when the bigger computer is busy.</p></div></div></section>
 <section class="band"><div class="duo"><div><h2>Seven heavy metals, out in the field</h2></div><div><p>The device measures seven heavy metals in crops. It’s made to be carried to the plants, so the board brings the sensing, the power and the processing together in one stack.</p></div></div></section>
 <section class="band dark"><div class="duo"><div><h2>Every part has an option you can buy in Egypt</h2></div><div><p>I laid the board out in KiCad with 114 parts, and each one has an option that’s sold here. A design you can’t source is only a drawing. This one can be built and repaired where it’s used.</p></div></div></section>
-<section class="band dark"><div><h2>More projects</h2><div class="more"><a href="../farmbot/"><img src="../img/farmbot-card.webp" width="900" height="560" loading="lazy" alt=""><h3>FarmBot CNC</h3><p>A gantry robot that farms a bed plant by plant.</p></a><a href="../warsha/"><img src="../img/warsha-card.webp" width="900" height="560" loading="lazy" alt=""><h3>Warsha</h3><p>My desktop workshop for parts, circuits and code.</p></a></div>
-<h2>Building something like this?</h2><p style="margin:14px 0 22px">Tell me what you’re making and I’ll help you work out the design, the parts and the next step.</p><div class="row"><a class="btn on" href="../#consult">Ask for a consultation</a><a class="btn" href="../#work">See all projects</a></div></div></section>
+<section class="band dark" id="next"><div><nav class="pager" aria-label="More projects"><a href="/projects/humanoid/" style="--c:#0a4247"><img src="/img/p/humanoid.webp" width="900" height="600" loading="lazy" alt=""><span>Previous<strong>Humanoid robot</strong></span></a><a href="/warsha/" style="--c:#17427f"><img src="/img/p/warsha.webp" width="900" height="600" loading="lazy" alt=""><span>Next<strong>Warsha</strong></span></a></nav><h2 style="margin-top:72px">Building something like this?</h2><p style="margin:14px 0 22px">Tell me what you’re making and I’ll help you work out the design, the parts and the next step.</p><div class="row"><a class="btn on" href="/#consult">Ask for a consultation</a><a class="btn" href="/projects/">See all projects</a></div></div></section>
 </main>
 <footer>© 2026 Esmail Eldeeb, Alexandria, Egypt.</footer>
-<script src="../three.min.js"></script>
-<script src="../studio.js"></script>
-<script src="../neper-eye/demo.js"></script>
+<script src="/projects.js"></script>
+<script src="/nav.js"></script>
+<script src="/three.min.js"></script>
+<script src="/studio.js"></script>
+<script src="/neper-eye/demo.js"></script>
 </body>
 </html>

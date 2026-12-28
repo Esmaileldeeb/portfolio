@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart pharmacy by Esmail Eldeeb</title>
+<meta name="description" content="RFID patient ID, prescription lookup and automatic dispensing. It cut simulated dispensing errors by about 80%.">
+<link rel="canonical" href="https://esmaileldeeb.vercel.app/projects/smart-pharmacy/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Esmail Eldeeb"><meta property="og:url" content="https://esmaileldeeb.vercel.app/projects/smart-pharmacy/">
+<meta property="og:title" content="Smart pharmacy by Esmail Eldeeb"><meta property="og:description" content="RFID patient ID, prescription lookup and automatic dispensing. It cut simulated dispensing errors by about 80%.">
+<meta property="og:image" content="https://esmaileldeeb.vercel.app/img/p/smart-pharmacy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Smart pharmacy","url":"https://esmaileldeeb.vercel.app/projects/smart-pharmacy/","description":"RFID patient ID, prescription lookup and automatic dispensing. It cut simulated dispensing errors by about 80%.","image":"https://esmaileldeeb.vercel.app/img/p/smart-pharmacy.jpg","creator":{"@type":"Person","@id":"https://esmaileldeeb.vercel.app/#person","name":"Esmail Eldeeb","url":"https://esmaileldeeb.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Esmail Eldeeb","item":"https://esmaileldeeb.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://esmaileldeeb.vercel.app/projects/"},{"@type":"ListItem","position":3,"name":"Smart pharmacy","item":"https://esmaileldeeb.vercel.app/projects/smart-pharmacy/"}]}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/project.css"><link rel="stylesheet" href="/nav.css">
+<style>:root{--world:#74351a}</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><b><a href="/"><img src="/favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a href="/projects/" aria-current="page">Projects</a><a href="/resume/">Resume</a><a href="/play/">Play</a><a href="/roadmap/">Roadmap</a><a href="/#consult">Consulting</a><button type="button" data-menu><i></i>Menu</button><span id="bar"></span></nav>
+<main>
+<section class="hero"><div><h1>Smart pharmacy</h1><p class="lead">RFID patient ID, prescription lookup and automatic dispensing. It cut simulated dispensing errors by about 80%.</p>
+<div class="row"><button class="btn on" id="act" type="button" data-go="Scan a card" data-stop="Stop">Stop</button></div>
+<dl><div><dt>Built with</dt><dd>ESP32, MySQL, Flask</dd></div><div><dt>Field</dt><dd>Electronics</dd></div><div><dt>When</dt><dd>2024 to 2025</dd></div></dl></div>
+<div class="stage"><img class="poster" src="/img/p/smart-pharmacy.webp" width="900" height="600" alt=""><canvas id="demo" tabindex="0" role="img" aria-label="3D model of Smart pharmacy. Drag it, or use the arrow keys, to turn it."></canvas></div></section>
+<section class="band dark"><div><h2>How it works</h2><div class="trio"><div><h3>Tap a card</h3><p>An RFID card tells the system who the patient is.</p></div><div><h3>Find the prescription</h3><p>A Flask server looks it up in a MySQL database.</p></div><div><h3>Dispense the right box</h3><p>The machine releases what was prescribed. In simulation, that cut dispensing errors by about 80%.</p></div></div></div></section>
+<section class="band dark" id="next"><div><nav class="pager" aria-label="More projects"><a href="/projects/flexsound-glove/" style="--c:#5c213a"><img src="/img/p/flexsound-glove.webp" width="900" height="600" loading="lazy" alt=""><span>Previous<strong>FlexSound glove</strong></span></a><a href="/projects/smart-home/" style="--c:#74351a"><img src="/img/p/smart-home.webp" width="900" height="600" loading="lazy" alt=""><span>Next<strong>Smart home system</strong></span></a></nav><h2 style="margin-top:72px">Building something like this?</h2><p style="margin:14px 0 22px">Tell me what you’re making and I’ll help you work out the design, the parts and the next step.</p><div class="row"><a class="btn on" href="/#consult">Ask for a consultation</a><a class="btn" href="/projects/">See all projects</a></div></div></section>
+</main>
+<footer>© 2026 Esmail Eldeeb, Alexandria, Egypt. The 3D models are illustrations of my projects, not their CAD files.</footer>
+<script src="/projects.js"></script>
+<script src="/nav.js"></script>
+<script src="/three.min.js"></script>
+<script src="/kit.js"></script>
+<script src="/models.js"></script>
+<script src="/viewer.js"></script>
+<script>try{const v=viewer(document.getElementById('demo'),"pharmacy"),b=document.getElementById('act');document.querySelector('.stage').classList.add('ready');b.onclick=()=>{b.textContent=v.toggle()?b.dataset.stop:b.dataset.go};window.__v=v}catch(e){console.error(e);document.getElementById('demo').remove();document.getElementById('act').remove()}</script>
+</body>
+</html>

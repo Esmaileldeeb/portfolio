@@ -1,0 +1,15 @@
+/* Copper under solder mask: petrol ground, bone text, one copper accent. One dark palette in every theme. */
+:root{color-scheme:dark;--ink:#081a1c;--deep:#0c2a2d;--petrol:#0a4247;--bone:#f4ecdd;--soft:#b9cbc8;--rule:#2b5054;--cop:#f08a4b;--world:#0a4247}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--world);color:var(--bone);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Figtree,sans-serif;font-stretch:118%;font-weight:750;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:20px;line-height:1.2}p{margin:0}a{color:inherit}ul{margin:0;padding:0;list-style:none}
+.band{position:relative;z-index:1;padding:clamp(56px,7vw,104px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--bone);background:none;color:var(--bone);font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.on{background:var(--cop);border-color:var(--cop);color:#1b0d04}.btn:hover{background:var(--bone);border-color:var(--bone);color:var(--ink)}
+:focus-visible{outline:3px solid var(--cop);outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:28px}.hd p{max-width:52ch;color:var(--soft)}
+.tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px}.tw li{border-top:1.5px solid var(--rule);padding:14px 0}.tw b{display:block}.tw span{color:var(--soft);font-size:16px}
+.ch h2 [lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0}
+footer.end{padding:26px max(5vw,18px);background:var(--ink);font-size:15px}
