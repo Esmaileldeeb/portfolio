@@ -189,9 +189,19 @@ try{
   const M=[dog(),farm(),rov(),lego(),human(),board(),printer(),armM()];
   const nb=Math.max(...M.map(m=>m.slots.b.length)),nc=Math.max(...M.map(m=>m.slots.c.length));
   const far=new T.Object3D();far.scale.setScalar(.001);far.position.set(0,1.6,0);far.userData.c=new T.Color(C.steel).convertSRGBToLinear();far.updateMatrixWorld(true);
-  const mat=()=>new T.MeshStandardMaterial({color:0xffffff,metalness:.18,roughness:.42});
-  const mk=(geo,n)=>{const m=new T.InstancedMesh(geo,mat(),n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;for(let i=0;i<n;i++)m.setColorAt(i,far.userData.c);turn.add(m);return m};
-  const parts=[['b',mk(new T.BoxGeometry(1,1,1),nb)],['c',mk(new T.CylinderGeometry(.5,.5,1,28),nc)]];
+  /* round off every edge in the shader, and treat the grey and gold parts as metal */
+  const mat=round=>{const m=new T.MeshStandardMaterial({color:0xffffff,metalness:.05,roughness:.44});m.onBeforeCompile=s=>{
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vP,vS,vX,vY,vZ;').replace('#include <begin_vertex>',`#include <begin_vertex>
+      #ifdef USE_INSTANCING
+      vS=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vP=position*vS;mat3 im=mat3(modelViewMatrix)*mat3(instanceMatrix);vX=im[0];vY=im[1];vZ=im[2];
+      #endif`);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vP,vS,vX,vY,vZ;').replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
+      {vec3 h=vS*.5;float e=min(.045,min(h.x,min(h.y,h.z))*.45);${round?'vec2 p=vec2(length(vP.xz),vP.y),k=vec2(h.x,h.y);vec2 q=p-clamp(p,-(k-e),k-e);vec3 n=vec3(vP.xz/max(p.x,1e-4)*q.x,q.y).xzy;':'vec3 n=vP-clamp(vP,-(h-e),h-e);'}
+      n=vec3(n.x,n.y,n.z);if(dot(n,n)>1e-10)normal=normalize(normalize(vX)*n.x+normalize(vY)*n.y+normalize(vZ)*n.z);}`)
+      .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
+      {float st=1.-smoothstep(.02,.07,distance(vColor,vec3(.291,.402,.392))),go=1.-smoothstep(.02,.07,distance(vColor,vec3(.807,.434,.076)));metalnessFactor=mix(metalnessFactor,.85,max(st,go));roughnessFactor=mix(roughnessFactor,.28,max(st,go));}`)};return m};
+  const mk=(geo,n,round)=>{const m=new T.InstancedMesh(geo,mat(round),n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;for(let i=0;i<n;i++)m.setColorAt(i,far.userData.c);turn.add(m);return m};
+  const parts=[['b',mk(new T.BoxGeometry(1,1,1),nb)],['c',mk(new T.CylinderGeometry(.5,.5,1,36),nc,true)]];
   const rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)};
   const pa=new T.Vector3(),pb=new T.Vector3(),qa=new T.Quaternion(),qb=new T.Quaternion(),sa=new T.Vector3(),sb=new T.Vector3(),mx=new T.Matrix4(),col=new T.Color(),sp=new T.Quaternion(),eu=new T.Euler();
 

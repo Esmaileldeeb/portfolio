@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FarmBot CNC, a farming robot by Esmail Eldeeb</title>
+<meta name="description" content="A three-axis gantry robot that farms a bed plant by plant. 2nd place, IEEE Region 8 Humanitarian Hackathon 2026. Try the interactive 3D demo.">
+<link rel="canonical" href="https://esmaileldeeb.vercel.app/farmbot/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Esmail Eldeeb"><meta property="og:url" content="https://esmaileldeeb.vercel.app/farmbot/">
+<meta property="og:title" content="FarmBot CNC, a farming robot by Esmail Eldeeb"><meta property="og:description" content="A three-axis gantry robot that farms a bed plant by plant. 2nd place, IEEE Region 8 Humanitarian Hackathon 2026. Try the interactive 3D demo.">
+<meta property="og:image" content="https://esmaileldeeb.vercel.app/img/farmbot.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "FarmBot CNC", "url": "https://esmaileldeeb.vercel.app/farmbot/", "description": "A three-axis gantry robot that farms a bed plant by plant. 2nd place, IEEE Region 8 Humanitarian Hackathon 2026. Try the interactive 3D demo.", "image": "https://esmaileldeeb.vercel.app/img/farmbot.jpg", "creator": {"@type": "Person", "@id": "https://esmaileldeeb.vercel.app/#person", "name": "Esmail Eldeeb", "url": "https://esmaileldeeb.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Esmail Eldeeb", "item": "https://esmaileldeeb.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "FarmBot CNC", "item": "https://esmaileldeeb.vercel.app/farmbot/"}]}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+<style>:root{--world:#28491f}
+#map{display:grid;grid-template-columns:repeat(5,44px);gap:6px;margin-bottom:18px}#map button{height:44px;border-radius:50%;border:2px solid #9cbf7f;padding:0;cursor:pointer;background:linear-gradient(to top,#4fb0e0 var(--w),#3b2415 var(--w))}#map [data-s=dry]{border-color:var(--cop)}#map [data-s="in the queue"],#map [data-s="being watered"]{border-color:#fff;box-shadow:0 0 0 2px #fff}
+#xyz{font-weight:700;font-variant-numeric:tabular-nums;white-space:pre}</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><b><a href="../"><img src="../favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a class="x" href="../#work">Projects</a><a href="../#resume">Resume</a><a href="../#consult">Consulting</a></nav>
+<main>
+<section class="hero"><div><h1>FarmBot CNC</h1><p class="lead">A gantry robot that farms a bed plant by plant. Tap a thirsty plant, on the map or in the bed, and send the machine to water it.</p>
+<div id="map" role="group" aria-label="Map of the bed, 15 plants"></div>
+<div class="row"><button class="btn on" id="all" type="button">Water the dry plants</button><button class="btn" id="dryout" type="button">Skip a hot day</button></div>
+<p class="say" id="say" role="status">Orange rings are dry. The blue level is water in the soil.</p><p id="xyz"></p>
+<p class="note">A simplified model I made for this page, not the machine’s CAD files. Drag it to look around.</p></div>
+<div class="stage"><canvas id="demo" tabindex="0" role="img" aria-label="3D model of a gantry robot over a planted bed. Use the map buttons to water plants, or the arrow keys to turn the view."></canvas><p id="nogl" hidden>The 3D demo can’t run in this browser, but everything else on this page works.</p></div></section>
+<section class="band dark"><div class="duo"><div><h2>Second place in Kraków</h2></div><div><p>My team built the real machine and its browser twin, and took second place at the IEEE Region 8 Humanitarian Hackathon in Kraków, Poland, in 2026.</p></div></div></section>
+<section class="band"><div><h2>Three axes, one plant at a time</h2><div class="trio">
+<div><h3>Along the bed</h3><p>The whole gantry rolls on rails fixed to the sides. That’s the X axis, and it carries everything else.</p></div>
+<div><h3>Across the bed</h3><p>A carriage runs along the beam. Together with the gantry, it can stop above any point in the soil.</p></div>
+<div><h3>Down to the soil</h3><p>The tool drops to the plant, does its job and lifts clear before the next move, so it never drags through the leaves.</p></div></div></div></section>
+<section class="band dark"><div class="duo"><div><h2>Why use a CNC machine for farming?</h2></div><div><p>A CNC machine always knows where its tool is. Give it a map of the bed and it can return to the same plant every day, and put water at the roots instead of over everything.</p><p>I’d already designed and built a 3-axis CNC mill, accurate to ±0.2 mm. This is the same idea pointed at living things.</p></div></div></section>
+<section class="band"><div class="duo"><div><h2>A twin in the browser</h2></div><div><p>The real machine has a digital twin that runs in the browser. The demo on this page borrows that idea: the map and the 3D bed are two views of the same garden, and you can work from either one.</p></div></div></section>
+<section class="band dark"><div><h2>More projects</h2><div class="more"><a href="../warsha/"><img src="../img/warsha-card.webp" width="900" height="560" loading="lazy" alt=""><h3>Warsha</h3><p>My desktop workshop for parts, circuits and code.</p></a><a href="../neper-eye/"><img src="../img/neper-eye-card.webp" width="900" height="560" loading="lazy" alt=""><h3>Neper’s Eye</h3><p>A sensor board that measures heavy metals in crops.</p></a></div>
+<h2>Building something like this?</h2><p style="margin:14px 0 22px">Tell me what you’re making and I’ll help you work out the design, the parts and the next step.</p><div class="row"><a class="btn on" href="../#consult">Ask for a consultation</a><a class="btn" href="../#work">See all projects</a></div></div></section>
+</main>
+<footer>© 2026 Esmail Eldeeb, Alexandria, Egypt.</footer>
+<script src="../three.min.js"></script>
+<script src="../studio.js"></script>
+<script src="../farmbot/demo.js"></script>
+</body>
+</html>

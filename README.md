@@ -12,6 +12,7 @@ My personal site, live at **[esmaileldeeb.vercel.app](https://esmaileldeeb.verce
 - **Modelled in code:** every machine is made of boxes and cylinders drawn with instanced meshes, so there are no 3D model files to download
 - **Touch and mouse control:** swipe to turn a machine, with a separate scroll layout for phones
 - **Considerate by default:** respects reduced-motion settings, pauses when out of view, and still works as a page if WebGL is unavailable
+- **Three project pages with working demos:** water plants with the FarmBot, resize a case and download its STL in Warsha, and take the Neper's Eye board apart
 - **Route a board:** a four-level circuit board routing puzzle with two layers and vias, playable by touch, mouse or keyboard
 - **Robotics roadmap** that adapts to the visitor's goal and starting level
 - **Project list** that filters by field
@@ -51,6 +52,11 @@ The puzzle boards are the `LEVELS` list at the top of `game.js`. Each machine is
 .
 ├── index.html        Page, styles and content
 ├── machines.js       3D machines and scroll animation
+├── farmbot/          FarmBot page and gantry demo
+├── warsha/           Warsha page and parametric case
+├── neper-eye/        Neper's Eye page and board demo
+├── studio.js         Lights, camera, materials and shapes for the project pages
+├── project.css       Styles for the project pages
 ├── game.js           Circuit board routing puzzle
 ├── three.min.js      Three.js r128
 ├── img/              Warsha screenshots and share image
