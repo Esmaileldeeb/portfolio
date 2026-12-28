@@ -12,6 +12,8 @@ My personal site, live at **[esmaileldeeb.vercel.app](https://esmaileldeeb.verce
 - **Modelled in code:** every machine is made of boxes and cylinders drawn with instanced meshes, so there are no 3D model files to download
 - **Touch and mouse control:** swipe to turn a machine, with a separate scroll layout for phones
 - **Considerate by default:** respects reduced-motion settings, pauses when out of view, and still works as a page if WebGL is unavailable
+- **Route a board:** a four-level circuit board routing puzzle with two layers and vias, playable by touch, mouse or keyboard
+- **Robotics roadmap** that adapts to the visitor's goal and starting level
 - **Project list** that filters by field
 - **Resume** that copies as plain text
 - **Consultation form** that prepares a WhatsApp message; nothing is sent until the visitor presses send
@@ -39,8 +41,9 @@ Most of the content lives in plain lists near the bottom of `index.html`, under 
 | `SKILLS`, `AWARDS`, `EDU` | The rest of the resume |
 | `KITS` | Paradox kits by grade |
 | `HELP` | Consultation topics |
+| `GOALS`, `LEVELS`, `ROAD` | The robotics roadmap |
 
-Each machine is a function in `machines.js`. The background colour of a section comes from its `data-w` attribute in `index.html`.
+The puzzle boards are the `LEVELS` list at the top of `game.js`. Each machine is a function in `machines.js`. The background colour of a section comes from its `data-w` attribute in `index.html`.
 
 ## Project structure
 
@@ -48,6 +51,7 @@ Each machine is a function in `machines.js`. The background colour of a section 
 .
 ├── index.html        Page, styles and content
 ├── machines.js       3D machines and scroll animation
+├── game.js           Circuit board routing puzzle
 ├── three.min.js      Three.js r128
 ├── img/              Warsha screenshots and share image
 ├── assets/           README screenshot
