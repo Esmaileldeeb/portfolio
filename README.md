@@ -13,8 +13,8 @@ My personal site, live at **[esmaileldeeb.vercel.app](https://esmaileldeeb.verce
 - **Hands-on demos:** water plants with the FarmBot, resize a case and download its STL in Warsha, and take the Neper's Eye board apart
 - **Realistic materials drawn in code:** printed layers, brushed metal, wood grain, circuit boards and solar cells, with no 3D files to download
 - **Menu with project search,** and pictures that carry over from page to page
-- **Route a board:** a four-level circuit puzzle, playable by touch, mouse or keyboard
-- **Robotics roadmap** that adapts to the visitor's goal and starting level
+- **Three 3D games:** route a circuit board, wire a breadboard that runs a real circuit simulation, and program a brick robot
+- **Animated robotics roadmap:** pick a goal and a level, and a 3D machine rebuilds itself for every step. Progress is saved in the browser
 - **Considerate by default:** respects reduced-motion settings, pauses when out of view, and shows pictures if WebGL is unavailable
 
 ## Setup
@@ -39,7 +39,11 @@ node tools/build.js
 
 A new project also needs a model in `models.js` and a picture in `img/p/`. `tools/cards.js` takes the picture with Playwright.
 
-**Everything else** (resume, teaching, roadmap, consultation topics) is in the lists at the top of `site.js`. The puzzle boards are the `LEVELS` list at the top of `game.js`.
+**Everything else** (resume, teaching, roadmap, consultation topics) is in the lists at the top of `site.js`. The game levels are in `play/rules.js`. After changing them, check that every level can still be won:
+
+```bash
+node tools/test-games.js
+```
 
 ## Project structure
 
@@ -48,7 +52,9 @@ A new project also needs a model in `models.js` and a picture in `img/p/`. `tool
 ├── index.html        Home page
 ├── projects/         Generated project pages (edit projects.js, not these)
 ├── farmbot/ warsha/ neper-eye/   Hand-made project pages with their own demos
-├── resume/ play/ roadmap/
+├── resume/
+├── play/             The three games: rules.js, pcb.js, bread.js and robot.js
+├── roadmap/          The animated roadmap
 ├── projects.js       Every project: text, tools, model and links
 ├── site.js           Resume, teaching, roadmap and consultation content
 ├── kit.js            Shapes, materials and lighting for the 3D models
@@ -56,9 +62,8 @@ A new project also needs a model in `models.js` and a picture in `img/p/`. `tool
 ├── machines.js       Home page scroll animation
 ├── viewer.js         Model viewer on the project pages
 ├── studio.js         Scene used by the three hand-made demos
-├── game.js           Circuit board puzzle
 ├── nav.js, *.css     Menu and styles
-├── tools/            Page builder and card photographer
+├── tools/            Page builder, card photographer and game tests
 ├── img/, assets/     Pictures
 └── three.min.js      Three.js r128
 ```

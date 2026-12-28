@@ -3,7 +3,7 @@ window.studio=(cv,o)=>{
 const T=window.THREE,still=matchMedia('(prefers-reduced-motion: reduce)').matches,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=o.exposure||.62;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.localClippingEnabled=true;
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,200),root=new T.Group();scene.add(root);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||28,1,.1,400),root=new T.Group();scene.add(root);
 /* soft boxes reflected in every surface */
 {const e=new T.Scene(),box=(w,h,x,y,z,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i*.98,i*.94),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
 e.background=new T.Color(.16,.18,.19);box(8,5,1,9,3,3.4);box(3,9,-9,3,3,2.6);box(1.6,8,8,3,-5,5);box(12,1,0,3,10,1.8);const p=new T.PMREMGenerator(R);scene.environment=p.fromScene(e,.03).texture;p.dispose()}
@@ -33,20 +33,22 @@ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const view={yaw:o.yaw,pitch:o.pitch,r:o.r,t:new T.Vector3(...o.target)},now={yaw:o.yaw,pitch:o.pitch,r:o.r,t:view.t.clone()};
 let dn=null,moved=0,picks=[],onPick=null;const ray=new T.Raycaster();
 const hit=e=>{const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);const h=ray.intersectObjects(picks,true)[0];if(!h)return null;let q=h.object;while(q&&q.userData.id===undefined)q=q.parent;return q&&q.userData.id};
-cv.style.touchAction='pan-y';
-cv.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];moved=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
+cv.style.touchAction=o.orbit===false?'none':'pan-y';const orb=o.orbit!==false;
+if(orb){cv.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];moved=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
 cv.addEventListener('pointermove',e=>{if(!dn){if(e.pointerType==='mouse'&&onPick)cv.style.cursor=hit(e)==null?'grab':'pointer';return}const dx=e.clientX-dn[0],dy=e.clientY-dn[1];moved+=Math.abs(dx)+Math.abs(dy);dn=[e.clientX,e.clientY];view.yaw-=dx*.007;if(e.pointerType==='mouse')view.pitch=clamp(view.pitch+dy*.005,.08,1.45);wake()});
 cv.addEventListener('pointerup',e=>{if(dn&&moved<8&&onPick){const i=hit(e);if(i!=null)onPick(i)}dn=null});cv.addEventListener('pointercancel',()=>dn=null);
-cv.addEventListener('keydown',e=>{const d={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!d)return;e.preventDefault();view.yaw+=d[0];view.pitch=clamp(view.pitch+d[1],.08,1.45);wake()});
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!d)return;e.preventDefault();view.yaw+=d[0];view.pitch=clamp(view.pitch+d[1],.08,1.45);wake()})}
+/* where a pointer meets the flat plane at height y */
+const flat=new T.Plane(new T.Vector3(0,1,0),0),at=(e,y=0)=>{const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);flat.constant=-y;return ray.ray.intersectPlane(flat,new T.Vector3())};
 
 let tick=()=>{},last=0,run=false,vis=true,W=0,H=0;
 const size=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();draw(0)};
 const draw=dt=>{const k=still||!dt?1:1-Math.exp(-dt*7);for(const q of['yaw','pitch','r'])now[q]+=(view[q]-now[q])*k;now.t.lerp(view.t,k);tick(dt);
-  const a=Math.tan(cam.fov*Math.PI/360),d=now.r/(a*Math.min(1,cam.aspect));cam.position.set(now.t.x+Math.sin(now.yaw)*Math.cos(now.pitch)*d,now.t.y+Math.sin(now.pitch)*d,now.t.z+Math.cos(now.yaw)*Math.cos(now.pitch)*d);cam.lookAt(now.t);R.render(scene,cam)};
+  if(view.fit)view.r=Math.max(view.fit[1]/2,view.fit[0]/2/cam.aspect)*Math.min(1,cam.aspect);const a=Math.tan(cam.fov*Math.PI/360),d=now.r/(a*Math.min(1,cam.aspect));cam.position.set(now.t.x+Math.sin(now.yaw)*Math.cos(now.pitch)*d,now.t.y+Math.sin(now.pitch)*d,now.t.z+Math.cos(now.yaw)*Math.cos(now.pitch)*d);cam.lookAt(now.t);R.render(scene,cam)};
 const loop=n=>{if(!vis||document.hidden){run=false;return}const dt=last?Math.min(.05,(n-last)/1000):.016;last=n;draw(dt);requestAnimationFrame(loop)};
 const wake=()=>{if(!run&&vis&&!document.hidden&&W){run=true;last=0;requestAnimationFrame(loop)}};
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;wake()}).observe(cv);document.addEventListener('visibilitychange',wake);new ResizeObserver(size).observe(cv);
-return{T,R,scene,root,cam,view,floor,sun,still,clamp,lin,mat,M,add,box,cyl,rail,canvasTex,rnd,cache,
+return{T,R,scene,root,cam,view,now,at,wake,floor,sun,still,clamp,lin,mat,M,add,box,cyl,rail,canvasTex,rnd,cache,
   pick(list,f){picks=list;onPick=f},start(f){tick=f;size();wake()}};
 };
 window.studioFail=e=>{console.error(e);const c=document.getElementById('demo');if(c)c.remove();const n=document.getElementById('nogl');if(n)n.hidden=false};

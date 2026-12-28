@@ -3,48 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Route a board, a circuit puzzle by Esmail Eldeeb</title>
-<meta name="description" content="A free circuit board puzzle in four levels. Connect the pads without crossing traces, switch layers when you must, and watch the board power on.">
+<title>Play: circuit board, breadboard and robot games by Esmail Eldeeb</title>
+<meta name="description" content="Three free 3D games about real engineering. Route a circuit board, wire a breadboard with a real circuit simulation, and program a brick robot.">
 <link rel="canonical" href="https://esmaileldeeb.vercel.app/play/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Esmail Eldeeb"><meta property="og:url" content="https://esmaileldeeb.vercel.app/play/">
-<meta property="og:title" content="Route a board, a circuit puzzle by Esmail Eldeeb"><meta property="og:description" content="A free circuit board puzzle in four levels. Connect the pads without crossing traces, switch layers when you must, and watch the board power on.">
+<meta property="og:title" content="Play: circuit board, breadboard and robot games by Esmail Eldeeb"><meta property="og:description" content="Three free 3D games about real engineering. Route a circuit board, wire a breadboard with a real circuit simulation, and program a brick robot.">
 <meta property="og:image" content="https://esmaileldeeb.vercel.app/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/nav.css">
-<style>.band{padding-top:118px;min-height:calc(100vh - 74px)}h1{font-size:clamp(34px,4.6vw,58px)}</style>
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/play/play.css">
+<style>.band{padding-top:100px;min-height:calc(100vh - 74px);background:var(--deep)}</style>
 </head>
 <body>
 <nav class="nav" aria-label="Main"><b><a href="/"><img src="/favicon.svg" width="40" height="42" alt="">Esmail Eldeeb</a></b><a href="/projects/">Projects</a><a href="/resume/">Resume</a><a href="/play/" aria-current="page">Play</a><a href="/roadmap/">Roadmap</a><a href="/#consult">Consulting</a><button type="button" data-menu><i></i>Menu</button><span id="bar"></span></nav>
 <main>
-<style>
-#play{background:var(--petrol)}#play .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 56px;align-items:start}#play .g>div>p{margin-top:16px;max-width:46ch}
-#pcb{display:block;width:100%;max-height:62vh;outline-offset:6px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:10px}
-#pcb text{font:700 13px Figtree,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#pcb path{fill:none;stroke-linecap:round;stroke-linejoin:round}#pcb .t0{stroke:#ffa064;stroke-width:11}#pcb .t1{stroke:#6cc9f2;stroke-width:11}#pcb.under .t0,#pcb.under .parts{opacity:.4}
-#pcb .rat{stroke:#f4ecdd;stroke-width:1.5;stroke-dasharray:3 6}#pcb .end{fill:none;stroke:#f4ecdd;stroke-width:3}#pcb .cur{fill:none;stroke:none}#pcb:focus-visible .cur{stroke:#fff;stroke-width:3}
-#pcb .lamp{fill:#5a2a2a}#pcb .glow,#pcb .hi{opacity:0}#pcb.live .lamp{fill:#ff5b4a}#pcb.live .glow{fill:#ff5b4a;opacity:.35}#pcb.live .hi{opacity:1}
-#pcb.live .lamp,#pcb.live .glow{animation:blink 1s steps(2,jump-none) infinite alternate}#pcb.live .spin{animation:spin 1.2s linear infinite}#pcb.live .ping{animation:ping .9s ease-in-out infinite alternate}
-@keyframes blink{from{opacity:.15}}@keyframes spin{to{transform:rotate(1turn)}}@keyframes ping{to{fill:#58b9e6}}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.pick button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid #4d8a8f;background:none;color:var(--bone);font:600 15px Figtree,sans-serif;cursor:pointer}.pick button:hover{border-color:var(--cop)}.pick [aria-pressed=true]{background:var(--cop);border-color:var(--cop);color:#1b0d04}
-#gsay{font-weight:600;min-height:3.1em}#gstat{color:var(--soft);font-size:16px}#play .row{margin-bottom:14px}#play [hidden]{display:none}#gkeys{font-size:15px;color:var(--soft)}
-@media(max-width:820px){#play .g{grid-template-columns:minmax(0,1fr)}}@media(hover:none){#gkeys{display:none}}
-</style>
-<section class="band" id="play"><div class="in g">
-<div><h1>Route a board yourself</h1>
-<p>This is the puzzle behind every circuit board I design. Join each pair of matching pads with copper, and never let two traces touch. Finish the board and it powers on.</p>
-<div class="pick" id="glv" role="group" aria-label="Choose a board"></div>
-<p id="gkeys">On a keyboard: arrow keys move, Enter picks up or puts down a trace, and L switches layer.</p></div>
-<div><div class="row"><button class="btn on" id="gnext" type="button">Next board</button><button class="btn" id="glay" type="button">Layer: top</button><button class="btn" id="gclr" type="button">Clear board</button></div>
-<svg id="pcb" tabindex="0" role="application" aria-label="Circuit board routing puzzle" aria-describedby="gsay gkeys"></svg>
-<p id="gsay" role="status" style="margin-top:14px"></p><p id="gstat"></p></div>
+<section class="band"><div class="play">
+<h1>Play</h1><p>Three small games about real work: laying out a circuit board, wiring a breadboard and programming a robot.</p>
+<div id="tabs" role="tablist" aria-label="Games"><button type="button" role="tab" data-g="pcb" style="--c:#0a4247"><strong>Route a board</strong><span>Lay copper without crossing it</span></button><button type="button" role="tab" data-g="breadboard" style="--c:#17427f"><strong>Breadboard lab</strong><span>Wire it, switch on, don’t burn it</span></button><button type="button" role="tab" data-g="robot" style="--c:#5c213a"><strong>Brick robot</strong><span>Program it to deliver the pieces</span></button></div>
+<section class="game" id="pcb" style="--c:#0a4247" hidden><div class="table"><canvas tabindex="0" role="application" aria-label="Circuit board routing puzzle" aria-describedby="pcb-tip pcb-keys"></canvas><button class="mute" type="button">Sound on</button><div class="won" hidden></div></div>
+<div class="side"><h2>Route a board</h2><p class="tip" id="pcb-tip" role="status"></p><div class="tools" role="group" aria-label="Tools"></div><div class="row btns"></div><p class="stat"></p><div class="lv" role="group" aria-label="Levels" style="margin-top:18px"></div><p class="keys" id="pcb-keys">On a keyboard: arrow keys move, Enter picks up or puts down a trace, and L switches layer.</p></div></section>
+<section class="game" id="breadboard" style="--c:#17427f" hidden><div class="table"><canvas tabindex="0" role="application" aria-label="Breadboard with 14 rows of 16 holes" aria-describedby="breadboard-tip breadboard-keys"></canvas><button class="mute" type="button">Sound on</button><div class="won" hidden></div></div>
+<div class="side"><h2>Breadboard lab</h2><p class="tip" id="breadboard-tip" role="status"></p><div class="tools" role="group" aria-label="Tools"></div><div class="row btns"></div><p class="stat"></p><div class="lv" role="group" aria-label="Levels" style="margin-top:18px"></div><p class="keys" id="breadboard-keys">On a keyboard: arrow keys move between holes, Enter places a leg, and Space holds the push button.</p></div></section>
+<section class="game" id="robot" style="--c:#5c213a" hidden><div class="table"><canvas tabindex="0" role="application" aria-label="Robot on a competition table" aria-describedby="robot-tip robot-keys"></canvas><button class="mute" type="button">Sound on</button><div class="won" hidden></div></div>
+<div class="side"><h2>Brick robot</h2><p class="tip" id="robot-tip" role="status"></p><div class="tools" role="group" aria-label="Tools"></div><div class="prog" role="group" aria-label="Your program"></div><div class="row btns"></div><p class="stat"></p><div class="lv" role="group" aria-label="Levels" style="margin-top:18px"></div><p class="keys" id="robot-keys">On a keyboard: up is forward, left and right turn, Space uses the arm, Backspace removes a step and Enter runs. Drag the table to look around.</p></div></section>
 </div></section>
 </main>
 <footer class="end">© 2026 Esmail Eldeeb, Alexandria, Egypt.</footer>
 <script src="/projects.js"></script>
-<script src="/game.js"></script>
+<script src="/three.min.js"></script>
+<script src="/studio.js"></script>
+<script src="/play/rules.js"></script>
+<script src="/play/pcb.js"></script>
+<script src="/play/bread.js"></script>
+<script src="/play/robot.js"></script>
+<script src="/play/play.js"></script>
 <script src="/nav.js"></script>
 </body>
 </html>

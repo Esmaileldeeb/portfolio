@@ -57,5 +57,14 @@ const light=(R,sc,span=6)=>{R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACES
   const e=new T.Scene(),l=(w,h,x,y,z,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i*.98,i*.94),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};e.background=new T.Color(.16,.18,.19);l(8,5,1,9,3,3.4);l(3,9,-9,3,3,2.6);l(1.6,8,8,3,-5,5);l(12,1,0,3,10,1.8);const p=new T.PMREMGenerator(R);sc.environment=p.fromScene(e,.03).texture;p.dispose();
   const s=new T.DirectionalLight(0xffeed8,2.9);s.position.set(-4.5,9,6);s.castShadow=true;s.shadow.mapSize.set(2048,2048);s.shadow.radius=4;s.shadow.bias=-.0005;s.shadow.normalBias=.03;Object.assign(s.shadow.camera,{left:-span,right:span,top:span+1,bottom:-span+1,near:1,far:28});sc.add(s);
   const f=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({opacity:.42}));f.rotation.x=-Q;f.receiveShadow=true;sc.add(f);return f};
-return{C,kit,meshes,light};
+/* one frame of a machine turning into another: f runs from 0 (all A) to 1 (all B) */
+const far=new T.Object3D();far.scale.setScalar(.001);far.position.set(0,1.6,0);far.userData.c=new T.Color(C.steel).convertSRGBToLinear();far.userData.m=MAT[C.steel];far.updateMatrixWorld(true);
+const rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)},pa=new T.Vector3(),pb=new T.Vector3(),qa=new T.Quaternion(),qb=new T.Quaternion(),sa=new T.Vector3(),sb=new T.Vector3(),mx=new T.Matrix4(),col=new T.Color(),sp=new T.Quaternion(),eu=new T.Euler();
+const morph=(parts,A,B,f)=>{A.root.updateMatrixWorld(true);if(B!==A)B.root.updateMatrixWorld(true);for(const[key,mesh,am]of parts){const a=A.slots[key],b=B.slots[key],n=mesh.count,k0=key.charCodeAt(0)*37;
+  for(let q=0;q<n;q++){const so=a[q]||far,to=b[q]||far,r=rnd(q+k0),x=Math.max(0,Math.min(1,f*1.5-r*.5)),u=x*x*(3-2*x),m=(x<.5?so:to).userData.m;am.setXYZ(q,m[0],m[1],m[2]);
+    if(u<=0||u>=1){const o=u<=0?so:to;mesh.setMatrixAt(q,o.matrixWorld);mesh.setColorAt(q,o.userData.c);continue}
+    so.matrixWorld.decompose(pa,qa,sa);to.matrixWorld.decompose(pb,qb,sb);const w=Math.sin(u*Math.PI),an=r*Math.PI*6;pa.lerp(pb,u);pa.x+=Math.cos(an)*w*(1+r*1.5);pa.y+=w*(.3+rnd(q+99)*1.9);pa.z+=Math.sin(an)*w*(1+r*1.2);
+    qa.slerp(qb,u);eu.set(w*r*2.4,w*3*(r-.5),0);qa.multiply(sp.setFromEuler(eu));sa.lerp(sb,u);mesh.setMatrixAt(q,mx.compose(pa,qa,sa));mesh.setColorAt(q,col.copy(so.userData.c).lerp(to.userData.c,u))}
+  mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=am.needsUpdate=true}};
+return{C,kit,meshes,light,morph};
 })();

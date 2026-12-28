@@ -12,23 +12,13 @@ try{
   const turn=new T.Group();sc.add(turn);
 
   const X=MODELS,M=[X.dog(),X.farm(),X.rov(),X.lego(),X.human(),X.board(),X.printer(),X.armM()];
-  const far=new T.Object3D();far.scale.setScalar(.001);far.position.set(0,1.6,0);far.userData.c=new T.Color(KIT.C.steel).convertSRGBToLinear();far.userData.m=[1,.3,2];far.updateMatrixWorld(true);
   const parts=KIT.meshes(turn,k=>Math.max(...M.map(m=>m.slots[k].length)));
-  const rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)};
-  const pa=new T.Vector3(),pb=new T.Vector3(),qa=new T.Quaternion(),qb=new T.Quaternion(),sa=new T.Vector3(),sb=new T.Vector3(),mx=new T.Matrix4(),col=new T.Color(),sp=new T.Quaternion(),eu=new T.Euler();
+  const col=new T.Color();
 
   const place=(x,t)=>{
     const i=clamp(Math.floor(x),0,M.length-1),j=Math.min(i+1,M.length-1);let f=clamp(((x-i)-.22)/.56);if(still)f=Math.round(f);
     const A=M[i],B=M[j];
-    A.tick(t);A.root.updateMatrixWorld(true);if(f>0&&A!==B){B.tick(t);B.root.updateMatrixWorld(true)}
-    for(const[key,mesh,am]of parts){const a=A.slots[key],b=B.slots[key],n=mesh.count;
-      am.needsUpdate=true;for(let q=0;q<n;q++){const so=a[q]||far,to=b[q]||far,r=rnd(q+key.charCodeAt(0)*37),mt=(u0=>(u0<.5?so:to).userData.m)(clamp(f*1.5-rnd(q+key.charCodeAt(0)*37)*.5)),u=sm(clamp(f*1.5-r*.5));am.setXYZ(q,...mt);
-        if(u<=0||u>=1){const o=u<=0?so:to;mesh.setMatrixAt(q,o.matrixWorld);mesh.setColorAt(q,o.userData.c);continue}
-        so.matrixWorld.decompose(pa,qa,sa);to.matrixWorld.decompose(pb,qb,sb);const w=Math.sin(u*Math.PI),an=r*TAU*3;
-        pa.lerp(pb,u);pa.x+=Math.cos(an)*w*(1+r*1.5);pa.y+=w*(.3+rnd(q+99)*1.9);pa.z+=Math.sin(an)*w*(1+r*1.2);
-        qa.slerp(qb,u);eu.set(w*r*2.4,w*3*(r-.5),0);qa.multiply(sp.setFromEuler(eu));sa.lerp(sb,u);
-        mesh.setMatrixAt(q,mx.compose(pa,qa,sa));mesh.setColorAt(q,col.copy(so.userData.c).lerp(to.userData.c,u))}
-      mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true}
+    A.tick(t);if(f>0&&A!==B)B.tick(t);KIT.morph(parts,A,B,f);
     const e=sm(f),mix=(p,d)=>{const m=A[p]===undefined?d:A[p],n=B[p]===undefined?d:B[p];return m+(n-m)*e};
     floor.material.opacity=mix('shade',.42);return{f,yaw:mix('yaw',0),mid:mix('mid',2),r:mix('r',3.2)};
   };
